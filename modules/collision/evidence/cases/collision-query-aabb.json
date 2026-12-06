@@ -1,0 +1,49 @@
+{
+  "caseId": "collision-query-aabb",
+  "title": "两个 AABB 重叠为真，间隔 1 像素且不接触为假",
+  "specSections": [
+    "2.5"
+  ],
+  "specRows": [
+    8
+  ],
+  "coreFunctions": [],
+  "input": {
+    "overlapA": {
+      "shape": "aabb",
+      "x": 0,
+      "y": 0,
+      "w": 10,
+      "h": 10
+    },
+    "overlapB": {
+      "shape": "aabb",
+      "x": 5,
+      "y": 5,
+      "w": 10,
+      "h": 10
+    },
+    "separatedA": {
+      "shape": "aabb",
+      "x": 0,
+      "y": 0,
+      "w": 10,
+      "h": 10
+    },
+    "separatedB": {
+      "shape": "aabb",
+      "x": 11,
+      "y": 0,
+      "w": 10,
+      "h": 10
+    }
+  },
+  "expectedOutput": {
+    "overlap": true,
+    "separatedByOnePixel": false
+  },
+  "logRequired": true,
+  "logPath": "evidence/logs/collision-query-aabb.jsonl",
+  "recordingRequired": false,
+  "recordingPath": null
+}

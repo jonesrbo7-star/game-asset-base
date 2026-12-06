@@ -1,0 +1,1 @@
+{"timestampMs":1796548543796,"module":"collision","caseId":"collision-query-circle","event":"assert","input":{"touchA":{"shape":"circle","x":0,"y":0,"r":10},"touchB":{"shape":"circle","x":30,"y":0,"r":20},"apartB":{"shape":"circle","x":31,"y":0,"r":20}},"output":{"distanceEqualsSumOfRadii":true,"distanceGreaterThanSumOfRadii":false}}
