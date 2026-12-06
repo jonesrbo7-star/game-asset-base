@@ -1,0 +1,24 @@
+{
+  "laneA": {
+    "id": "lane-a",
+    "waypoints": [
+      { "x": 0, "y": 0 },
+      { "x": 30, "y": 0 },
+      { "x": 30, "y": 40 }
+    ]
+  },
+  "laneB": {
+    "id": "lane-b",
+    "waypoints": [
+      { "x": 100, "y": 0 },
+      { "x": 100, "y": 50 }
+    ]
+  },
+  "shortExit": {
+    "id": "short-exit",
+    "waypoints": [
+      { "x": 0, "y": 0 },
+      { "x": 30, "y": 0 }
+    ]
+  }
+}
