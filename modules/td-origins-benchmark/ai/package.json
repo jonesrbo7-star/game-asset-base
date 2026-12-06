@@ -1,0 +1,7 @@
+{
+  "name": "td-origins-benchmark-ai",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Enemy behavior AI for the new tower-defense project. Not a full game."
+}
