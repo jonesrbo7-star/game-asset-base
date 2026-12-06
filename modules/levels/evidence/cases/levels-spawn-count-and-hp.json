@@ -1,0 +1,32 @@
+{
+  "caseId": "levels-spawn-count-and-hp",
+  "title": "第 1 波按数值模块的数量生成熔岩彗星，左右都有入口",
+  "specSections": [
+    "2.7.1",
+    "2.7.5"
+  ],
+  "specRows": [
+    11
+  ],
+  "coreFunctions": [
+    "C13"
+  ],
+  "input": {
+    "ticks": 7,
+    "dtSec": 0.8,
+    "extraTickDtSec": 0.8
+  },
+  "expectedOutput": {
+    "spawnedThisWave": 7,
+    "targetCount": 7,
+    "allLavaComet": true,
+    "allHp": 2,
+    "hasLeft": true,
+    "hasRight": true,
+    "spawnedAfterEighthTick": 7
+  },
+  "logRequired": true,
+  "logPath": "evidence/logs/levels-spawn-count-and-hp.jsonl",
+  "recordingRequired": false,
+  "recordingPath": null
+}

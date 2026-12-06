@@ -1,0 +1,28 @@
+{
+  "caseId": "levels-victory-wave-10",
+  "title": "第 10 波全部击毁且护盾仍在时胜利，不进入第 11 波",
+  "specSections": [
+    "2.7.3"
+  ],
+  "specRows": [
+    11
+  ],
+  "coreFunctions": [
+    "C14"
+  ],
+  "input": {
+    "wave": 10,
+    "shield": 5,
+    "spawnedThisWave": 25,
+    "destroyedTargets": 25
+  },
+  "expectedOutput": {
+    "phase": "victory",
+    "wave": 10,
+    "shield": 5
+  },
+  "logRequired": true,
+  "logPath": "evidence/logs/levels-victory-wave-10.jsonl",
+  "recordingRequired": false,
+  "recordingPath": null
+}

@@ -1,0 +1,28 @@
+{
+  "caseId": "levels-weapon-switch",
+  "title": "默认主炮，切换到副武器再切回，冷却不清零",
+  "specSections": [
+    "2.7.4"
+  ],
+  "specRows": [
+    12
+  ],
+  "coreFunctions": [
+    "C8"
+  ],
+  "input": {
+    "cooldownBeforeSwitch": 0.05
+  },
+  "expectedOutput": {
+    "weaponBeforeSwitch": "primary",
+    "weaponAfterSwitch": "secondary",
+    "weaponsDiffer": true,
+    "weaponAfterSecondSwitch": "primary",
+    "cooldownBefore": 0.05,
+    "cooldownAfterSwitch": 0.05
+  },
+  "logRequired": true,
+  "logPath": "evidence/logs/levels-weapon-switch.jsonl",
+  "recordingRequired": false,
+  "recordingPath": null
+}

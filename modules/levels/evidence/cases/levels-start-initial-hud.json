@@ -1,0 +1,32 @@
+{
+  "caseId": "levels-start-initial-hud",
+  "title": "开始前后 HUD 为 0、1、5，开始后进入 wave",
+  "specSections": [
+    "2.7.1",
+    "2.7.2"
+  ],
+  "specRows": [
+    10,
+    11
+  ],
+  "coreFunctions": [
+    "C2"
+  ],
+  "input": {
+    "action": "createRun then start"
+  },
+  "expectedOutput": {
+    "phaseBeforeStart": "start",
+    "scoreBeforeStart": 0,
+    "waveBeforeStart": 1,
+    "shieldBeforeStart": 5,
+    "phaseAfterStart": "wave",
+    "scoreAfterStart": 0,
+    "waveAfterStart": 1,
+    "shieldAfterStart": 5
+  },
+  "logRequired": true,
+  "logPath": "evidence/logs/levels-start-initial-hud.jsonl",
+  "recordingRequired": false,
+  "recordingPath": null
+}

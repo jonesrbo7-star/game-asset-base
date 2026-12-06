@@ -1,0 +1,4 @@
+{"timestampMs":1,"module":"levels","event":"phase","input":{"action":"start"},"output":{"phase":"wave","weaponId":"primary"},"caseId":"levels-weapon-switch"}
+{"timestampMs":2,"module":"levels","event":"weapon-switch","input":{"from":"primary"},"output":{"weaponId":"secondary"},"caseId":"levels-weapon-switch"}
+{"timestampMs":3,"module":"levels","event":"weapon-switch","input":{"from":"secondary"},"output":{"weaponId":"primary"},"caseId":"levels-weapon-switch"}
+{"timestampMs":4,"module":"levels","caseId":"levels-weapon-switch","event":"assert","input":{"cooldownBeforeSwitch":0.05},"output":{"weaponBeforeSwitch":"primary","weaponAfterSwitch":"secondary","weaponsDiffer":true,"weaponAfterSecondSwitch":"primary","cooldownBefore":0.05,"cooldownAfterSwitch":0.05}}

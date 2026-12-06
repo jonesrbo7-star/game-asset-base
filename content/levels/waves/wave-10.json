@@ -1,0 +1,81 @@
+{
+  "id": "wave-10",
+  "number": 10,
+  "title": "终局轮转",
+  "final": true,
+  "camera": "fixed",
+  "enemyType": "lava-comet",
+  "enemyRule": "specs/spec.md#2.7.5",
+  "documents": {
+    "data": "waves/wave-10.json",
+    "layoutAndPacing": "waves/wave-10.md",
+    "layoutSvg": "waves/wave-10.svg",
+    "layoutHeading": "布局图",
+    "pacingHeading": "节奏注释"
+  },
+  "challenge": {
+    "summary": "六门按固定顺序轮转两轮，两轮之间只有一次空窗。清完本波且护盾仍在即胜利。",
+    "playerTask": "按轮转顺序提前移到下一侧，空窗时回到空间站前方。",
+    "stationExposure": "每一轮六条走廊都会轮到空间站，但同一时刻只有一条新入口。",
+    "sidePattern": "both",
+    "activeGates": [
+      "gate-left-high",
+      "gate-left-mid",
+      "gate-left-low",
+      "gate-right-high",
+      "gate-right-mid",
+      "gate-right-low"
+    ],
+    "acceptanceScene": false
+  },
+  "pacing": {
+    "playback": "announce-once-then-cycle-until-quota",
+    "beats": [
+      {
+        "id": "w10-announce",
+        "kind": "announce",
+        "note": "宣告第 10 波。这一拍不生成。没有第 11 波。"
+      },
+      {
+        "id": "w10-rot-a",
+        "kind": "spawn",
+        "cadence": "rotating",
+        "emits": "sequence",
+        "sequence": [
+          "gate-left-mid",
+          "gate-right-mid",
+          "gate-left-high",
+          "gate-right-low",
+          "gate-left-low",
+          "gate-right-high"
+        ],
+        "note": "按这个顺序每次只开一门，走完一轮。一轮中间不插入空窗。配额若在中途用尽，就停在当前这扇门。"
+      },
+      {
+        "id": "w10-lull",
+        "kind": "lull",
+        "note": "两轮之间唯一的空窗，让玩家回到空间站前方。"
+      },
+      {
+        "id": "w10-rot-b",
+        "kind": "spawn",
+        "cadence": "rotating",
+        "emits": "sequence",
+        "sequence": [
+          "gate-left-mid",
+          "gate-right-mid",
+          "gate-left-high",
+          "gate-right-low",
+          "gate-left-low",
+          "gate-right-high"
+        ],
+        "note": "第二轮，顺序与第一轮相同。配额未尽就再从第一轮开始循环。"
+      },
+      {
+        "id": "w10-resolve",
+        "kind": "resolve",
+        "note": "本波清完后不进入下一波。护盾已归零则失败；护盾仍在则胜利。"
+      }
+    ]
+  }
+}

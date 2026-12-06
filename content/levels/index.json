@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "id": "side-scroll-wave-content",
+  "title": "横版波次关卡内容",
+  "generatedFrom": "catalog.mjs",
+  "outputDirectory": "content/levels",
+  "outputDirectoryReason": "规格没有指定关卡输出目录，因此使用 content/levels/ 存放布局、节奏、挑战、胜负和开始、暂停、继续流程。",
+  "specPath": "specs/spec.md",
+  "specCommit": "c46e04299fd3e7a94dccaaffc4dea9e752568894",
+  "template": {
+    "repository": "https://github.com/jonesrbo7-star/opengame",
+    "path": "templates/games/comet-guard",
+    "commit": "ea55c73cc96c466b317fcfa50458babc8d68f9dd",
+    "mapping": "把该模板的守点、波次、护盾与射击循环映射到固定镜头的横版单屏。本目录不含模板源代码。"
+  },
+  "finalWaveNumber": 10,
+  "requiredAttackers": [
+    {
+      "id": "lava-comet",
+      "name": "熔岩彗星",
+      "rule": "specs/spec.md#2.7.5",
+      "note": "唯一必验来袭目标。只标明类型和入口，不写生命、速度或 AI。"
+    }
+  ],
+  "ruleRefs": {
+    "loop": "specs/spec.md#2.7.1",
+    "waves": "specs/spec.md#2.7.2",
+    "outcome": "specs/spec.md#2.7.3",
+    "pause": "specs/spec.md#2.11",
+    "attacker": "specs/spec.md#2.7.5",
+    "sideView": "specs/spec.md#2.4"
+  },
+  "outOfScope": [
+    "碰撞检测与物理",
+    "伤害、生命、护盾点数、分数、生成数量、成长和难度曲线",
+    "敌人 AI"
+  ],
+  "files": {
+    "arena": "arena.json",
+    "copy": "copy.json",
+    "waves": [
+      "waves/wave-01.json",
+      "waves/wave-02.json",
+      "waves/wave-03.json",
+      "waves/wave-04.json",
+      "waves/wave-05.json",
+      "waves/wave-06.json",
+      "waves/wave-07.json",
+      "waves/wave-08.json",
+      "waves/wave-09.json",
+      "waves/wave-10.json"
+    ]
+  }
+}
