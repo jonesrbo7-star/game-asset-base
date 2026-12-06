@@ -6,6 +6,7 @@
 import { setNumbersLogger } from '../../../modules/numbers/index.js';
 import { createAudio } from './audio.js';
 import { clientToLogical, layoutViewport } from './camera.js';
+import { createEvidenceLog } from './evidence-log.js';
 import { createInput } from './input.js';
 import { render } from './render.js';
 import {
@@ -32,6 +33,7 @@ const audio = createAudio();
 const input = createInput(canvas);
 const frameIntervalsMs = [];
 const inputFeedbackMs = [];
+const evidence = createEvidenceLog();
 let lastTs = performance.now();
 let pauseCause = null;
 /** @type {{ t: number, kind: string } | null} */
@@ -58,6 +60,9 @@ const ui = {
   volume: document.querySelector('#volume'),
   fullscreenBtn: document.querySelector('#btn-fullscreen'),
   fault: document.querySelector('#fault'),
+  evidenceToggle: document.querySelector('#btn-evidence-toggle'),
+  evidenceStatus: document.querySelector('#evidence-status'),
+  evidenceVersion: document.querySelector('#evidence-version'),
 };
 
 function markClock() {
@@ -196,6 +201,8 @@ function syncChrome() {
   ui.soundBtn.textContent = audio.unlocked ? '声音已开启' : '开启声音';
   ui.muteBtn.textContent = audio.muted ? '取消静音' : '静音';
   ui.fullscreenBtn.textContent = document.fullscreenElement ? '退出全屏' : '全屏';
+  ui.evidenceToggle.textContent = evidence.isRecording() ? '停止记录' : '开始记录';
+  ui.evidenceStatus.textContent = evidence.statusText();
   audio.sync(phase);
 }
 
@@ -213,6 +220,7 @@ function frame(now) {
   lastTs = now;
   if (frameIntervalsMs.length === 600) frameIntervalsMs.shift();
   if (raw > 0) frameIntervalsMs.push(raw * 1000);
+  evidence.noteFrame(now);
 
   const snapshot = input.snapshot();
   rememberFeedback(snapshot.edges, snapshot);
@@ -280,6 +288,16 @@ ui.restartBtn.addEventListener('click', () => {
   unlockFromGesture();
   doRestart();
 });
+ui.evidenceToggle.addEventListener('click', () => {
+  evidence.toggle();
+  syncChrome();
+});
+document.querySelector('#btn-evidence-fps').addEventListener('click', () => evidence.downloadFps());
+document.querySelector('#btn-evidence-mem').addEventListener('click', () => evidence.downloadMemory());
+ui.evidenceVersion.addEventListener('input', () => {
+  evidence.setUserTypedVersion(ui.evidenceVersion.value);
+  ui.evidenceStatus.textContent = evidence.statusText();
+});
 
 window.addEventListener('resize', layout);
 document.addEventListener('fullscreenchange', () => {
@@ -301,6 +319,7 @@ window.__cometGuard = {
   world,
   frameIntervalsMs,
   inputFeedbackMs,
+  evidence,
   getHud: () => world.hud,
   getPhase: () => world.run.phase,
 };

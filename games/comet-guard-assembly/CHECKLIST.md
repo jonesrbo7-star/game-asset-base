@@ -27,13 +27,13 @@
 | 21 | Files are local. A static server does not need network access once it is up. | No offline recording. |
 | 22 | Same files are the static deployment. Serve the repository root. | No hosted-static recording. `file://` will not load the modules. |
 | 23 | Art and sound are generated in code. Template webp files were not copied. See `DERIVATION.md`. | No third-party audit. |
-| 24 | The page keeps recent frame intervals on `window.__cometGuard.frameIntervalsMs`. | Not a 10-minute log, not Windows, no CPU/GPU/RAM report, no `performance.memory` series. |
+| 24 | The page keeps recent frame intervals on `window.__cometGuard.frameIntervalsMs`. An exportable logger can also be started from the page (`js/evidence-log.js`). | The logger is not a 10-minute T-Chrome or T-Edge log. It does not start that test on load, it does not label the browser, and this commit has no hardware report or official memory series. |
 | 25 | Nothing here is labeled as an official performance or video record. | There is no official record to cross-check. |
 | 26 | A blank page or a clean syntax check is not treated as done. | Still not a substitute for playing it. |
 | 27 | Visual checks need runtime pictures. | Two runtime pictures are in `evidence/`. There is still no dynamic recording, and OS/browser cannot be read from the images. |
 | 28 | `DERIVATION.md` names the template path and `ea55c73cc96c466b317fcfa50458babc8d68f9dd`. | The rest of section 2.1 (every core feature actually passing) is not met. |
 | 29 | Runnable page, source, static hosting notes, controls, this gap list. | Two run screenshots are in `evidence/`. The spec's screenshot set (start, wave 1, wave 5, each forced resolution), fps/memory data, test recordings, and a recorded rollback drill are still missing. |
-| 30 | Node harnesses ran without throwing. | No long play session on T-Chrome or T-Edge, and no 10-minute frame log. |
+| 30 | Node harnesses ran without throwing. | Not passed. No long play session identified as T-Chrome or T-Edge, and no 10-minute frame log. The exportable logger does not fill this row. |
 | 31 | C1–C22 have code or notes in this directory. | No per-item verification record from a target browser. |
 
 ## Harness observations (not rows passed)
@@ -62,3 +62,9 @@ The user sent these in the assembly-bot chat at about 19:15 Asia/Shanghai on 202
 - Player speed is 340 logical pixels per second.
 - There is no jump and no touch-drag control.
 - Rollback tag: this commit is the first assembly drop. There is no earlier assembly build to roll back to.
+
+## Exportable logger (not a spec-row pass)
+
+`js/evidence-log.js` can be started and stopped from the page. It does not start a 10-minute or 30-minute test on load. While it is recording, each rendered frame interval comes from the `requestAnimationFrame` timestamp, and each completed second adds a line with a timestamp and that second's average FPS. Every 5 seconds it records `performance.memory.usedJSHeapSize` when that property exists, and records that memory is unavailable when it does not. Downloads are `comet-guard-fps.json` and `comet-guard-memory.json`. The on-screen line and the file header include `navigator.userAgent` and the window size. A typed version string is stored as text only. The logger does not claim the browser is T-Chrome or T-Edge.
+
+`window.__cometGuard.frameIntervalsMs` and `inputFeedbackMs` are unchanged hooks. `window.__cometGuard.evidence` is the logger. This is not a substitute for official T-Chrome or T-Edge logs and recordings. The autopilot defeat record and the two screenshots in `evidence/` stay. Row 30 is not passed.

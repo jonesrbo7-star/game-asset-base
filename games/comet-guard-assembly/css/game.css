@@ -151,3 +151,31 @@ input[type="range"] { width: 120px; accent-color: #e08a45; }
   font-size: 13px;
   color: rgba(246, 239, 228, 0.72);
 }
+
+#evidence {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+}
+
+#evidence-version {
+  min-width: 240px;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 244, 230, 0.06);
+  color: var(--paper);
+  font: inherit;
+}
+
+#evidence-status {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: rgba(246, 239, 228, 0.78);
+  overflow-wrap: anywhere;
+}
