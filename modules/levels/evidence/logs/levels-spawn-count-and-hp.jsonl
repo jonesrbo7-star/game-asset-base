@@ -1,0 +1,9 @@
+{"timestampMs":1,"module":"levels","event":"phase","input":{"action":"start"},"output":{"phase":"wave","weaponId":"primary"},"caseId":"levels-spawn-count-and-hp"}
+{"timestampMs":2,"module":"levels","event":"spawn","input":{"wave":1,"spawnIndex":0},"output":{"spawnIndex":0,"entrySide":"left","hp":2,"wave":1},"caseId":"levels-spawn-count-and-hp"}
+{"timestampMs":3,"module":"levels","event":"spawn","input":{"wave":1,"spawnIndex":1},"output":{"spawnIndex":1,"entrySide":"right","hp":2,"wave":1},"caseId":"levels-spawn-count-and-hp"}
+{"timestampMs":4,"module":"levels","event":"spawn","input":{"wave":1,"spawnIndex":2},"output":{"spawnIndex":2,"entrySide":"left","hp":2,"wave":1},"caseId":"levels-spawn-count-and-hp"}
+{"timestampMs":5,"module":"levels","event":"spawn","input":{"wave":1,"spawnIndex":3},"output":{"spawnIndex":3,"entrySide":"right","hp":2,"wave":1},"caseId":"levels-spawn-count-and-hp"}
+{"timestampMs":6,"module":"levels","event":"spawn","input":{"wave":1,"spawnIndex":4},"output":{"spawnIndex":4,"entrySide":"left","hp":2,"wave":1},"caseId":"levels-spawn-count-and-hp"}
+{"timestampMs":7,"module":"levels","event":"spawn","input":{"wave":1,"spawnIndex":5},"output":{"spawnIndex":5,"entrySide":"right","hp":2,"wave":1},"caseId":"levels-spawn-count-and-hp"}
+{"timestampMs":8,"module":"levels","event":"spawn","input":{"wave":1,"spawnIndex":6},"output":{"spawnIndex":6,"entrySide":"left","hp":2,"wave":1},"caseId":"levels-spawn-count-and-hp"}
+{"timestampMs":9,"module":"levels","caseId":"levels-spawn-count-and-hp","event":"assert","input":{"ticks":7,"dtSec":0.8,"extraTickDtSec":0.8},"output":{"spawnedThisWave":7,"targetCount":7,"allLavaComet":true,"allHp":2,"hasLeft":true,"hasRight":true,"spawnedAfterEighthTick":7}}

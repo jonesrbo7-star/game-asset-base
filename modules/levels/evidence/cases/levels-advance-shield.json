@@ -1,0 +1,28 @@
+{
+  "caseId": "levels-advance-shield",
+  "title": "第 1 波清完后进入第 2 波，护盾按数值模块恢复",
+  "specSections": [
+    "2.7.1"
+  ],
+  "specRows": [
+    11
+  ],
+  "coreFunctions": [
+    "C13"
+  ],
+  "input": {
+    "wave": 1,
+    "shield": 4,
+    "spawnedThisWave": 7,
+    "destroyedTargets": 7
+  },
+  "expectedOutput": {
+    "phase": "wave",
+    "wave": 2,
+    "shield": 5
+  },
+  "logRequired": true,
+  "logPath": "evidence/logs/levels-advance-shield.jsonl",
+  "recordingRequired": false,
+  "recordingPath": null
+}

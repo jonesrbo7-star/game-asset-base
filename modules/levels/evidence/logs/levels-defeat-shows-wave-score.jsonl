@@ -1,0 +1,3 @@
+{"timestampMs":1,"module":"levels","event":"phase","input":{"action":"start"},"output":{"phase":"wave","weaponId":"primary"},"caseId":"levels-defeat-shows-wave-score"}
+{"timestampMs":2,"module":"levels","event":"defeat","input":{},"output":{"phase":"defeat","score":100,"wave":4,"shield":0},"caseId":"levels-defeat-shows-wave-score"}
+{"timestampMs":3,"module":"levels","caseId":"levels-defeat-shows-wave-score","event":"assert","input":{"wave":4,"score":100,"shield":0},"output":{"phase":"defeat","wave":4,"score":100,"waveMatchesBefore":true,"scoreMatchesBefore":true}}

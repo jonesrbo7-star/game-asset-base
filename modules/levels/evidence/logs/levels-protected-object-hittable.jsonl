@@ -1,0 +1,1 @@
+{"timestampMs":1,"module":"levels","caseId":"levels-protected-object-hittable","event":"assert","input":{"width":1280,"height":720},"output":{"id":"protected-object","visible":true,"collidable":true,"shape":"circle","radius":36,"centerInside":true}}

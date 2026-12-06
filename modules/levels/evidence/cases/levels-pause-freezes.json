@@ -1,0 +1,44 @@
+{
+  "caseId": "levels-pause-freezes",
+  "title": "暂停冻结进度和计时，继续后从冻结值恢复",
+  "specSections": [
+    "2.11"
+  ],
+  "specRows": [
+    19
+  ],
+  "coreFunctions": [
+    "C3",
+    "C4"
+  ],
+  "input": {
+    "score": 25,
+    "wave": 3,
+    "shield": 4,
+    "fireCooldownRemainingSec": 0.05,
+    "spawnCooldownSec": 0.3,
+    "target": {
+      "x": 10,
+      "y": 20,
+      "hp": 2
+    }
+  },
+  "expectedOutput": {
+    "pausedPhase": "paused",
+    "unchangedWhilePaused": true,
+    "tickThrew": true,
+    "phaseAfterResume": "wave",
+    "score": 25,
+    "wave": 3,
+    "shield": 4,
+    "fireCooldownAfterResume": 0.05,
+    "spawnCooldownAfterResume": 0.3,
+    "targetX": 10,
+    "targetY": 20,
+    "targetHp": 2
+  },
+  "logRequired": true,
+  "logPath": "evidence/logs/levels-pause-freezes.jsonl",
+  "recordingRequired": false,
+  "recordingPath": null
+}

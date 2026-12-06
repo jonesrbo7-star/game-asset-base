@@ -1,0 +1,30 @@
+{
+  "caseId": "levels-protected-object-hittable",
+  "title": "被保护对象可见、可碰撞，圆心在战场内",
+  "specSections": [
+    "2.4",
+    "2.7.5"
+  ],
+  "specRows": [
+    2
+  ],
+  "coreFunctions": [
+    "C12"
+  ],
+  "input": {
+    "width": 1280,
+    "height": 720
+  },
+  "expectedOutput": {
+    "id": "protected-object",
+    "visible": true,
+    "collidable": true,
+    "shape": "circle",
+    "radius": 36,
+    "centerInside": true
+  },
+  "logRequired": true,
+  "logPath": "evidence/logs/levels-protected-object-hittable.jsonl",
+  "recordingRequired": false,
+  "recordingPath": null
+}

@@ -1,0 +1,4 @@
+{"timestampMs":1,"module":"levels","event":"phase","input":{"action":"start"},"output":{"phase":"wave","weaponId":"primary"},"caseId":"levels-pause-freezes"}
+{"timestampMs":2,"module":"levels","event":"phase","input":{"action":"pause"},"output":{"phase":"paused","score":25,"wave":3,"shield":4},"caseId":"levels-pause-freezes"}
+{"timestampMs":3,"module":"levels","event":"phase","input":{"action":"resume"},"output":{"phase":"wave"},"caseId":"levels-pause-freezes"}
+{"timestampMs":4,"module":"levels","caseId":"levels-pause-freezes","event":"assert","input":{"score":25,"wave":3,"shield":4,"fireCooldownRemainingSec":0.05,"spawnCooldownSec":0.3,"target":{"x":10,"y":20,"hp":2}},"output":{"pausedPhase":"paused","unchangedWhilePaused":true,"tickThrew":true,"phaseAfterResume":"wave","score":25,"wave":3,"shield":4,"fireCooldownAfterResume":0.05,"spawnCooldownAfterResume":0.3,"targetX":10,"targetY":20,"targetHp":2}}
