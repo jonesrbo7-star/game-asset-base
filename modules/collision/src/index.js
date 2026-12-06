@@ -1,3 +1,4 @@
+/** Internal physics helpers. The assembly entry is ../index.js. */
 export { TEMPLATE, TUNING, HITBOX_ROLES } from "./constants.js";
 export {
   circlesOverlap,

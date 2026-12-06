@@ -1,117 +1,112 @@
-# Collision and physics
+# 碰撞
 
-Reusable hitbox, swept-collision, and side-scroller physics module for assembling the Comet Guard side-scroller. One `step(world, dt, input)` call is one frame. Motion uses the supplied time delta in full, so a 2.00s horizontal move at 60fps and at 35fps lands on the same distance.
+## 模块说明
 
-This module does not implement waves, HUD, audio, art, weapons beyond a straight shot, or the browser matrix. Jump is an optional landing impulse. It is **not** a core feature C1–C22. The sealed spec does not require a jump key; dodging is by movement. `input.jump` does not clear left/right movement, aim, or fire.
+- 模块名：`collision`
+- 对应子 bot：碰撞Bot
+- 入口：`modules/collision/index.js`
+- 本模块负责：碰撞盒与圆的相交查询，以及弹体命中、击毁加分、护盾与无敌在同一帧内的结算。查询包含边界接触。结算按契约第 7.2 节的顺序调用数值模块。
+- 本模块不负责：渲染、镜头、音频、主循环、波次生成、武器切换、熔岩彗星的移动规划。分数、护盾、无敌时长和击毁加分的公式属于数值模块。可选的落地起跳在 `src/` 里，不是核心功能 C1–C22，也不是总装入口。
+- 规格依据：`jonesrbo7-star/game-asset-base` PR #2，commit `c46e04299fd3e7a94dccaaffc4dea9e752568894`，`specs/spec.md`
+- 契约：`docs/interface-contract.md`
 
-## Template
+`src/` 保留已交付的命中盒、扫掠防穿模、落地和可选跳跃，供 `npm test` 使用。总装不得把 `src/index.js` 当作入口。
 
-| | |
-| --- | --- |
-| Repo | https://github.com/jonesrbo7-star/opengame |
-| Path | `templates/games/comet-guard` |
-| SHA used | `629a925ad47fb3b35ca33a6b0de1b4fa9e032b4e` |
-| Spec frozen SHA | `ea55c73cc96c466b317fcfa50458babc8d68f9dd` |
-| Spec | PR #2, `specs/spec.md` at `c46e04299fd3e7a94dccaaffc4dea9e752568894` |
+## 入口与导出
 
-`629a925` exists and contains `templates/games/comet-guard`, so it is the commit this module was written against. The spec’s frozen reference remains `ea55c73`. Nothing in that spec’s locked loops, lists, or pass lines is reduced here.
+| 导出名 | 种类 | 参数 | 返回值 |
+| --- | --- | --- | --- |
+| `intersects` | function | `a: Bounds`, `b: Bounds` | `boolean`。按 `shape` 分派。未知 `shape` 抛出 `TypeError`。不写日志，不改会话 |
+| `intersectAabbAabb` | function | `a: Aabb`, `b: Aabb` | `boolean`。边界接触算相交。不写日志，不改会话 |
+| `intersectCircleCircle` | function | `a: Circle`, `b: Circle` | `boolean`。`dx*dx+dy*dy <= (r1+r2)^2`。不写日志，不改会话 |
+| `intersectAabbCircle` | function | `box: Aabb`, `circle: Circle` | `boolean`。圆心在矩形内算相交。不写日志，不改会话 |
+| `step` | function | `input: CollisionStepInput`（`frameIndex`, `timestampMs`, `session`, `projectiles`, `targets`, `player`, `protectedObject`, `onProjectileHit`, `onShieldHit`） | `{ events: CollisionEvent[], defeat: boolean }`。缺少任一回调抛出 `TypeError`。`session.timeFrozen === true` 抛出 `Error`，并且不结算伤害 |
+| `setCollisionLogger` | function | `listener: CollisionLogger \| null` | `void`。不是函数也不是 `null` 时抛出 `TypeError` |
+| `clearCollisionLogger` | function | 无 | `void` |
 
-The template game is one `index.html` whose `update(dt)` loop uses real `dt`, circle tests, and these contact numbers. This module keeps those numbers and the `update(dt)` name (`update` is `step`).
+`Bounds` 是 `Aabb` 或 `Circle`。`Aabb` 的 `shape` 为 `"aabb"`，`x`/`y` 是左上角。`Circle` 的 `shape` 为 `"circle"`，`x`/`y` 是圆心。`y` 向下增大。
 
-| Template `update(dt)` | Module |
-| --- | --- |
-| `ship` circle radius 18, speed 310 px/s | `player` |
-| `bullets` radius 5, speed 760, life 1.9s, cooldown 0.12s | `projectiles` |
-| `comets` (lava), hp `2 + floor(wave / 3)` | `targets`, default hp 2, default radius 28 (template range 22–37) |
-| station radius 55, shared shield 5 | `protected`, `world.shield` |
-| `invulnerable = 0.8` | `world.iframes` |
-| `Math.hypot` overlap | overlap plus swept tests |
+## 依赖
 
-Coordinates match the template canvas: **y grows downward**. Gravity is `+2200` px/s². An optional jump sets `vy` to `-640`. Those two values are side-scroller additions; they are not template constants and not core features.
+- 本模块导入：`../numbers/index.js`（`reduceHp`、`applyDestroyScore`、`applyShieldHit`、`isInvulnerable`、`isDefeat`）
+- 允许调用本模块的一方：总装
+- 明确不导入：渲染、镜头、音频、主循环、`modules/ai`、`modules/levels`
 
-## API
+## 如何调用
+
+播放中，总装每渲染帧调用一次 `step`。`dtSec` 不传入 `step`；暂停或失焦期间不要调用 `step` 来结算伤害。本帧新生成的弹体从下一帧才放进 `projectiles`。
+
+暂停中，会话 `timeFrozen` 为真。此时调用 `step` 会抛出 `Error`，生命值、分数和护盾都不变。
 
 ```javascript
-import {
-  createWorld, addSolid, addPlayer, addProtected, addTarget, addProjectile,
-  step, collectHitboxes,
-} from "./src/index.js";
+import { createSession } from "../numbers/index.js";
+import { clearCollisionLogger, setCollisionLogger, step } from "./index.js";
 
-const world = createWorld();
-addSolid(world, { x: 0, y: 400, w: 2000, h: 40 });          // terrain AABB
-addPlayer(world, { x: 80, y: 360 });                         // circle r = 18
-addProtected(world, { x: 900, y: 345, r: 55 });              // station circle
-addTarget(world, { x: 1200, y: 360, vx: -140, r: 28, hp: 2 });
-
-const result = step(world, dtSeconds, {
-  left: false,   // A / ArrowLeft
-  right: true,   // D / ArrowRight
-  aim: { x: pointerX - world.player.x, y: pointerY - world.player.y },
-  fire: pointerDown || spaceDown,
-  // jump: optional; do not list it under C1–C22
+const session = createSession();
+setCollisionLogger((record) => {
+  // record.module === "collision"
 });
+
+const playing = step({
+  frameIndex: 1,
+  timestampMs: 16,
+  session,
+  projectiles,
+  targets,
+  player,
+  protectedObject,
+  onProjectileHit(event) {},
+  onShieldHit(event) {},
+});
+// playing.events 已包含本帧全部结算；playing.defeat 为结算后的失败判定
+
+clearCollisionLogger();
 ```
 
-`result.events` is the same frame as `result.frame`.
+## 状态字段
 
-| Event | When |
-| --- | --- |
-| `projectile-hit` | Shot meets a lava comet. `outputs` includes `hp`, `flash`, and `hit-number`. `removed` is added when hp reaches 0. |
-| `projectile-blocked` | The shot’s sweep hits terrain first. |
-| `shield-hit` | A comet meets the player or the protected object while `iframes` is 0. Shield decreases by 1 and `iframes` becomes 0.8 in that same step. |
-| `shield-blocked` | The same overlap during i-frames. Shield does not change. |
+| 字段 | 类型 | 初始值 | 谁可以改 |
+| --- | --- | --- | --- |
+| 碰撞日志监听器 | `function \| null` | `null` | 碰撞模块，经 `setCollisionLogger` / `clearCollisionLogger` |
+| `session.score` | number | 0 | 数值模块 `applyDestroyScore`。击毁加分公式 `25 × 当前波次` 不在碰撞模块里 |
+| `session.shield` | number | 5 | 数值模块 `applyShieldHit`。护盾减 1 不在碰撞模块里。进波 `min(5, shield + 1)` 不属于本模块 |
+| `session.invulnerableRemainingSec` | number | 0 | 数值模块 `applyShieldHit`。无敌时长不在碰撞模块里。无敌期间碰撞模块不调用 `applyShieldHit`，也不改剩余时间 |
+| `session.timeFrozen` | boolean | false | 数值模块。为真时本模块拒绝结算 |
+| `target.hp` | number | 关卡或夹具写入 | 碰撞 `step` 写回 `reduceHp` 的结果。一次有效命中减 1 由数值模块计算 |
+| `target.alive` / `target.collidable` / `target.destroyed` | boolean | 关卡或夹具写入 | 仅当 `reduceHp` 报告击毁时，由 `step` 把目标标成不可碰撞。撞盾不把目标标成击毁 |
+| `projectile.alive` | boolean | 关卡或夹具写入 | 与目标相交后，`step` 把它设为 `false` |
 
-The first contact in a step starts i-frames, so a second comet in that same step cannot also reduce shield. Overlap while not invincible always produces `shield-hit` (shield change and i-frames together).
+`src/` 里的重力、落地和可选跳跃使用自己的内部调参。那些字段不是本入口的会话，也不是规格写死公式。可选跳跃不是 C1–C22。
 
-Solids block motion so a body cannot tunnel. The protected object’s circle is the hurt box. Its bounding square blocks the player only; comets still overlap it to spend shield. Projectiles and comets are swept, including the case where the end positions do not overlap.
+## 日志钩子
 
-## Run the tests
+- 注册函数：`setCollisionLogger`
+- 清除函数：`clearCollisionLogger`
+- 事件名：`projectile-target`、`target-actor`，证据断言行使用 `assert`
+- 每条记录的必填字段：`timestampMs`、`module`、`event`、`input`、`output`
+- 不注册监听器时，规格状态仍然按契约写入
+
+放进返回值 `events` 的每一条，都会先同步交给监听器（若已注册），并带上 `module: "collision"`。`intersects` 等查询不记日志。
+
+## 证据索引
+
+| caseId | 规格节 | 规格行 | 日志 |
+| --- | --- | --- | --- |
+| `collision-query-aabb` | 2.5 | 8 | `evidence/logs/collision-query-aabb.jsonl` |
+| `collision-query-circle` | 2.5 | 8 | `evidence/logs/collision-query-circle.jsonl` |
+| `collision-query-aabb-circle` | 2.5 | 8、9 | `evidence/logs/collision-query-aabb-circle.jsonl` |
+| `collision-projectile-hit-same-frame` | 2.5 | 8 | `evidence/logs/collision-projectile-hit-same-frame.jsonl` |
+| `collision-destroy-and-score` | 2.5、2.7.1 | 8、13 | `evidence/logs/collision-destroy-and-score.jsonl` |
+| `collision-shield-player` | 2.5、2.7.3 | 9 | `evidence/logs/collision-shield-player.jsonl` |
+| `collision-shield-protected` | 2.4、2.5 | 9 | `evidence/logs/collision-shield-protected.jsonl` |
+| `collision-invulnerable-ignores` | 2.5、2.7.3 | 9 | `evidence/logs/collision-invulnerable-ignores.jsonl` |
+| `collision-miss` | 2.5 | 8、9 | `evidence/logs/collision-miss.jsonl` |
+| `collision-logger` | 2.5 | 8、9 | `evidence/logs/collision-logger.jsonl` |
+
+重跑命令：
 
 ```bash
-cd modules/collision
-npm test
+node evidence/run.mjs
 ```
 
-Node 22. No extra packages. The evidence test rewrites the logs below from that run.
-
-## Paths
-
-Source:
-
-- `modules/collision/src/constants.js`
-- `modules/collision/src/hitbox.js`
-- `modules/collision/src/sweep.js`
-- `modules/collision/src/physics.js`
-- `modules/collision/src/combat.js`
-- `modules/collision/src/world.js`
-- `modules/collision/src/index.js`
-
-Tests:
-
-- `modules/collision/test/hitbox.test.js`
-- `modules/collision/test/sweep.test.js`
-- `modules/collision/test/combat.test.js`
-- `modules/collision/test/physics.test.js`
-- `modules/collision/test/evidence.test.js`
-- `modules/collision/test/helpers.js`
-
-Evidence (written by `npm test`, not hand-filled):
-
-- `modules/collision/evidence/collision-physics.json`
-- `modules/collision/evidence/collision-physics.log`
-- `modules/collision/evidence/node-test-stdout.log`
-
-## What the evidence covers
-
-| Evidence case | Spec |
-| --- | --- |
-| Projectile vs lava comet, hit outputs in the same frame (`hp`, flash, hit number) | Row 8, section 2.5 |
-| Fast projectile whose end position misses the comet, swept hit still in that frame | Row 8 |
-| Player overlap: shield 5→4 and i-frames 0.8 in that frame | Row 9, section 2.5 |
-| Protected-object overlap: same shield and 0.8s i-frames | Row 9 |
-| Further overlaps during i-frames do not reduce shield; after 0.8s a new hit does | Row 9, section 2.7.3 |
-| Thin floor and thin wall: resolved position stays on the near side | Section 2.5 anti-tunnel (穿模防止) |
-| Fall, land, rest on the floor; optional jump then land, with horizontal move, aim, and a shot still active | Grounded physics. Jump is not C1–C22 |
-| 2.00s move at 1/60 and 1/35: displacement delta far under 10% of the longer run | Section 2.9 as a module property only |
-
-Not claimed: the section 2.9 two-video browser suite, T-Chrome, T-Edge, or any other spec row.
+期望输出来自接口契约第 11.4 节，不在本 README 里改写。本目录不提供浏览器验收录像，也不提供帧率或内存数据。

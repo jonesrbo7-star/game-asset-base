@@ -1,0 +1,41 @@
+{
+  "caseId": "collision-query-aabb-circle",
+  "title": "圆心在 AABB 内为真，圆心到矩形距离大于半径为假",
+  "specSections": [
+    "2.5"
+  ],
+  "specRows": [
+    8,
+    9
+  ],
+  "coreFunctions": [],
+  "input": {
+    "box": {
+      "shape": "aabb",
+      "x": 0,
+      "y": 0,
+      "w": 20,
+      "h": 20
+    },
+    "inside": {
+      "shape": "circle",
+      "x": 10,
+      "y": 10,
+      "r": 4
+    },
+    "outside": {
+      "shape": "circle",
+      "x": 50,
+      "y": 10,
+      "r": 5
+    }
+  },
+  "expectedOutput": {
+    "centerInsideAabb": true,
+    "distanceGreaterThanRadius": false
+  },
+  "logRequired": true,
+  "logPath": "evidence/logs/collision-query-aabb-circle.jsonl",
+  "recordingRequired": false,
+  "recordingPath": null
+}

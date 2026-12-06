@@ -1,0 +1,82 @@
+{
+  "caseId": "collision-projectile-hit-same-frame",
+  "title": "弹体与目标相交时，同一帧内生命值减 1 且回调已执行",
+  "specSections": [
+    "2.5"
+  ],
+  "specRows": [
+    8
+  ],
+  "coreFunctions": [
+    "C10"
+  ],
+  "input": {
+    "frameIndex": 3,
+    "timestampMs": 3000,
+    "session": {
+      "score": 0,
+      "wave": 1,
+      "shield": 5,
+      "fireCooldownRemainingSec": 0,
+      "invulnerableRemainingSec": 0,
+      "timeFrozen": false
+    },
+    "projectiles": [
+      {
+        "id": "shot",
+        "alive": true,
+        "bounds": {
+          "shape": "circle",
+          "x": 0,
+          "y": 0,
+          "r": 4
+        }
+      }
+    ],
+    "targets": [
+      {
+        "id": "comet",
+        "alive": true,
+        "collidable": true,
+        "destroyed": false,
+        "hp": 2,
+        "bounds": {
+          "shape": "circle",
+          "x": 4,
+          "y": 0,
+          "r": 4
+        }
+      }
+    ],
+    "player": {
+      "id": "player",
+      "bounds": {
+        "shape": "circle",
+        "x": 400,
+        "y": 0,
+        "r": 18
+      }
+    },
+    "protectedObject": {
+      "id": "station",
+      "bounds": {
+        "shape": "circle",
+        "x": 800,
+        "y": 0,
+        "r": 36
+      }
+    }
+  },
+  "expectedOutput": {
+    "hp": 1,
+    "projectileAlive": false,
+    "score": 0,
+    "reason": "hit",
+    "frameIndex": 3,
+    "onProjectileHitCalledBeforeReturn": true
+  },
+  "logRequired": true,
+  "logPath": "evidence/logs/collision-projectile-hit-same-frame.jsonl",
+  "recordingRequired": false,
+  "recordingPath": null
+}
