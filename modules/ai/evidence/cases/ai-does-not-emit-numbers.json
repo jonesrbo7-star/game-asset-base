@@ -1,0 +1,27 @@
+{
+  "caseId": "ai-does-not-emit-numbers",
+  "title": "规划结果不含数值字段",
+  "specSections": [
+    "2.7.5"
+  ],
+  "specRows": [],
+  "coreFunctions": [],
+  "input": {
+    "playfield": {
+      "width": 1280,
+      "height": 720
+    },
+    "protectedObject": {
+      "x": 640,
+      "y": 396
+    },
+    "spawnIndex": 0
+  },
+  "expectedOutput": {
+    "forbiddenKeysAbsent": true
+  },
+  "logRequired": true,
+  "logPath": "evidence/logs/ai-does-not-emit-numbers.jsonl",
+  "recordingRequired": false,
+  "recordingPath": null
+}

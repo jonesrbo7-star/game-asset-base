@@ -1,0 +1,33 @@
+{
+  "caseId": "ai-moves-toward-protected",
+  "title": "沿生成时的速度靠近被保护对象",
+  "specSections": [
+    "2.7.5"
+  ],
+  "specRows": [],
+  "coreFunctions": [],
+  "input": {
+    "playfield": {
+      "width": 1280,
+      "height": 720
+    },
+    "protectedObject": {
+      "x": 640,
+      "y": 396
+    },
+    "spawnIndex": 0,
+    "dtSec": 1
+  },
+  "expectedOutput": {
+    "x": -28,
+    "y": 180,
+    "entrySide": "left",
+    "vxPositive": true,
+    "distanceDrop": 90,
+    "tolerance": 0.000001
+  },
+  "logRequired": true,
+  "logPath": "evidence/logs/ai-moves-toward-protected.jsonl",
+  "recordingRequired": false,
+  "recordingPath": null
+}
