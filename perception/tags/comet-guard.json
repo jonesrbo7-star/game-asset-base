@@ -1,0 +1,26 @@
+{
+  "templateId": "comet-guard",
+  "title": "Comet Guard",
+  "genre": "shooter",
+  "engine": "HTML5 Canvas 2D",
+  "artStyle": "painted non-pixel 2D, top-down",
+  "sourcePath": "templates/games/comet-guard",
+  "sourceRepository": "https://github.com/jonesrbo7-star/opengame",
+  "sourceCommit": "629a925ad47fb3b35ca33a6b0de1b4fa9e032b4e",
+  "author": "",
+  "license": "",
+  "sourceUrl": "",
+  "logicLayerAssessment": "rewrite",
+  "catalogNote": "This record is from templates/games at the commit above. It is not a row in web/catalog/hyperframes.json or web/catalog/metadata.json.",
+  "citedGameJson": {
+    "genre": "shooter",
+    "style": "minimal",
+    "orientation": "landscape",
+    "view": "top-down",
+    "tagIds": [
+      "format-2d",
+      "mechanic-shooting-fps",
+      "mechanic-roguelike-td"
+    ]
+  }
+}

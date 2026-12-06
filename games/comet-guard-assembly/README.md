@@ -75,4 +75,12 @@ node games/comet-guard-assembly/harness/autopilot.mjs
 
 `smoke.mjs` checks the module wiring (split timesteps, pause freeze, one destroy worth 25 points, three secondary shots, restart). `autopilot.mjs` plays unattended and prints the outcome. Neither file is acceptance evidence.
 
+Player-behavior logs are a separate stream from the FPS/memory recorder in `js/evidence-log.js`. The format lives in `perception/`. The page buffers those lines and can download a `.jsonl` file. It does not upload them. Node writes them under `logs/sessions/`, which is gitignored.
+
+```bash
+node games/comet-guard-assembly/harness/perception.mjs
+```
+
+That check fires the behavior hook. It does not mark the spec table as accepted, and it does not change the smoke assertions.
+
 On the tree this was written against, `autopilot.mjs` reached wave 8 with score 14500 and then shield 0 (`defeat`). That run was not tuned by changing module formulas. Later user-submitted run screenshots, including a wave-10 victory screen, are in `evidence/` and are not a spec-table pass.

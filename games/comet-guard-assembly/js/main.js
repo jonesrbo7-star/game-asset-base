@@ -3,11 +3,13 @@
  * Simulation lives in sim.js and calls only the official modules.
  */
 
+import { setLevelsLogger } from '../../../modules/levels/index.js';
 import { setNumbersLogger } from '../../../modules/numbers/index.js';
 import { createAudio } from './audio.js';
 import { clientToLogical, layoutViewport } from './camera.js';
 import { createEvidenceLog } from './evidence-log.js';
 import { createInput } from './input.js';
+import { createPerceptionLog } from './perception-log.js';
 import { render } from './render.js';
 import {
   LOGICAL_HEIGHT,
@@ -34,6 +36,8 @@ const input = createInput(canvas);
 const frameIntervalsMs = [];
 const inputFeedbackMs = [];
 const evidence = createEvidenceLog();
+const perception = createPerceptionLog({ mode: 'browser', getWorld: () => world });
+setLevelsLogger((record) => perception.ingest(record));
 let lastTs = performance.now();
 let pauseCause = null;
 /** @type {{ t: number, kind: string } | null} */
@@ -63,6 +67,8 @@ const ui = {
   evidenceToggle: document.querySelector('#btn-evidence-toggle'),
   evidenceStatus: document.querySelector('#evidence-status'),
   evidenceVersion: document.querySelector('#evidence-version'),
+  perceptionExport: document.querySelector('#btn-perception-export'),
+  perceptionStatus: document.querySelector('#perception-status'),
 };
 
 function markClock() {
@@ -101,6 +107,7 @@ async function unlockFromGesture() {
 
 function begin() {
   if (world.run.phase !== 'start') return;
+  perception.noteOperation('confirm');
   startRun(world);
   pauseCause = null;
   audio.restore();
@@ -110,6 +117,7 @@ function begin() {
 
 function doRestart() {
   if (world.run.phase === 'start') return;
+  perception.noteRestartPoint();
   restartRun(world);
   pauseCause = null;
   audio.restore();
@@ -119,6 +127,7 @@ function doRestart() {
 
 function doPauseToggle() {
   if (world.run.phase === 'wave') {
+    perception.notePauseCause('user');
     pauseRun(world);
     pauseCause = 'user';
     audio.suppress();
@@ -137,6 +146,7 @@ function doPauseToggle() {
 
 function onHidden() {
   if (world.run.phase !== 'wave') return;
+  perception.notePauseCause('focus');
   pauseRun(world);
   pauseCause = 'focus';
   audio.suppress();
@@ -203,6 +213,8 @@ function syncChrome() {
   ui.fullscreenBtn.textContent = document.fullscreenElement ? '退出全屏' : '全屏';
   ui.evidenceToggle.textContent = evidence.isRecording() ? '停止记录' : '开始记录';
   ui.evidenceStatus.textContent = evidence.statusText();
+  ui.perceptionExport.disabled = perception.recordCount() === 0;
+  ui.perceptionStatus.textContent = perception.statusText();
   audio.sync(phase);
 }
 
@@ -292,6 +304,9 @@ ui.evidenceToggle.addEventListener('click', () => {
   evidence.toggle();
   syncChrome();
 });
+ui.perceptionExport.addEventListener('click', () => {
+  perception.download();
+});
 document.querySelector('#btn-evidence-fps').addEventListener('click', () => evidence.downloadFps());
 document.querySelector('#btn-evidence-mem').addEventListener('click', () => evidence.downloadMemory());
 ui.evidenceVersion.addEventListener('input', () => {
@@ -320,6 +335,7 @@ window.__cometGuard = {
   frameIntervalsMs,
   inputFeedbackMs,
   evidence,
+  perception,
   getHud: () => world.hud,
   getPhase: () => world.run.phase,
 };

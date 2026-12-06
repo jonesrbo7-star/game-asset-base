@@ -1,0 +1,207 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "$id": "game-asset-base.perception.player-behavior.v1",
+  "title": "Player behavior log record",
+  "description": "One JSON Lines record of a player-behavior event. English keys are stable. Chinese names are the product names for the same fields. This schema does not accept or reject the spec table.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "schemaVersion",
+    "timestamp",
+    "timestampMs",
+    "eventType",
+    "wave",
+    "score",
+    "operationSequence",
+    "result",
+    "churnPoint",
+    "session",
+    "indexTags",
+    "context"
+  ],
+  "properties": {
+    "schema": {
+      "const": "game-asset-base.perception.player-behavior"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "时间戳. ISO-8601 UTC time when the event was observed."
+    },
+    "timestampMs": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "时间戳 in Unix milliseconds. Same instant as timestamp."
+    },
+    "eventType": {
+      "type": "string",
+      "description": "事件类型.",
+      "enum": [
+        "wave-start",
+        "wave-end",
+        "pause",
+        "restart",
+        "weapon-switch",
+        "death",
+        "victory"
+      ]
+    },
+    "wave": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "波次. The wave this event is about. wave-end uses the wave that just finished. wave-start uses the wave that just began. restart uses the wave being left."
+    },
+    "score": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "分数. Session score observed with this event. restart uses the score being left, not the reset score."
+    },
+    "operationSequence": {
+      "type": "array",
+      "minItems": 1,
+      "description": "操作序列. Ordered behavior tokens in this session, including this event. Tokens are the event types plus confirm (session start) and resume (continue). This is not a per-frame input dump.",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64
+      }
+    },
+    "result": {
+      "description": "胜负结果. win is a clear, loss is a death, null means the attempt has not ended in a win or a loss.",
+      "anyOf": [
+        { "type": "null" },
+        { "enum": ["win", "loss"] }
+      ]
+    },
+    "churnPoint": {
+      "description": "流失点. Null while the attempt is still open and on a victory. Set when the player drops the attempt.",
+      "anyOf": [
+        { "type": "null" },
+        { "$ref": "#/definitions/churnPoint" }
+      ]
+    },
+    "session": {
+      "$ref": "#/definitions/session"
+    },
+    "indexTags": {
+      "$ref": "#/definitions/indexTags"
+    },
+    "context": {
+      "$ref": "#/definitions/context"
+    }
+  },
+  "definitions": {
+    "churnPoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "wave", "score", "phase"],
+      "properties": {
+        "kind": {
+          "enum": ["defeat", "restart"],
+          "description": "defeat: 死亡流失 (shield reached 0). restart: 中途重开流失."
+        },
+        "wave": { "type": "integer", "minimum": 1 },
+        "score": { "type": "integer", "minimum": 0 },
+        "phase": { "type": "string" }
+      }
+    },
+    "session": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sessionId",
+        "stream",
+        "templateId",
+        "indexPath",
+        "indexPullRequest",
+        "assemblyPath",
+        "startedAt"
+      ],
+      "properties": {
+        "sessionId": { "type": "string", "minLength": 1 },
+        "stream": { "const": "player-behavior" },
+        "templateId": { "const": "comet-guard" },
+        "indexPath": { "const": "index/templates/comet-guard.json" },
+        "indexPullRequest": {
+          "const": "https://github.com/jonesrbo7-star/game-asset-base/pull/1"
+        },
+        "assemblyPath": { "const": "games/comet-guard-assembly" },
+        "startedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "indexTags": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Copy of the filterable comet-guard index tags. See perception/tags/comet-guard.json. Historical lines are filtered on these fields without joining another file.",
+      "required": [
+        "templateId",
+        "title",
+        "genre",
+        "engine",
+        "artStyle",
+        "sourcePath",
+        "sourceRepository",
+        "sourceCommit",
+        "author",
+        "license",
+        "sourceUrl",
+        "logicLayerAssessment",
+        "catalogNote",
+        "citedGameJson"
+      ],
+      "properties": {
+        "templateId": { "const": "comet-guard" },
+        "title": { "const": "Comet Guard" },
+        "genre": { "const": "shooter" },
+        "engine": { "const": "HTML5 Canvas 2D" },
+        "artStyle": { "const": "painted non-pixel 2D, top-down" },
+        "sourcePath": { "const": "templates/games/comet-guard" },
+        "sourceRepository": { "const": "https://github.com/jonesrbo7-star/opengame" },
+        "sourceCommit": { "const": "629a925ad47fb3b35ca33a6b0de1b4fa9e032b4e" },
+        "author": { "const": "" },
+        "license": { "const": "" },
+        "sourceUrl": { "const": "" },
+        "logicLayerAssessment": { "const": "rewrite" },
+        "catalogNote": { "type": "string" },
+        "citedGameJson": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["genre", "style", "orientation", "view", "tagIds"],
+          "properties": {
+            "genre": { "const": "shooter" },
+            "style": { "const": "minimal" },
+            "orientation": { "const": "landscape" },
+            "view": { "const": "top-down" },
+            "tagIds": {
+              "type": "array",
+              "items": { "type": "string" },
+              "minItems": 3
+            }
+          }
+        }
+      }
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["phase", "shield", "weaponId", "pauseCause", "weaponFrom", "weaponTo"],
+      "properties": {
+        "phase": { "type": ["string", "null"] },
+        "shield": { "type": ["integer", "null"] },
+        "weaponId": { "type": ["string", "null"] },
+        "pauseCause": {
+          "anyOf": [
+            { "type": "null" },
+            { "enum": ["user", "focus"] }
+          ]
+        },
+        "weaponFrom": { "type": ["string", "null"] },
+        "weaponTo": { "type": ["string", "null"] }
+      }
+    }
+  }
+}
