@@ -1,0 +1,370 @@
+{
+  "module": "collision",
+  "specSource": {
+    "repo": "jonesrbo7-star/game-asset-base",
+    "pr": 2,
+    "commit": "c46e04299fd3e7a94dccaaffc4dea9e752568894",
+    "path": "specs/spec.md"
+  },
+  "cases": [
+    {
+      "caseId": "collision-query-aabb",
+      "title": "两个 AABB 重叠为真，间隔 1 像素且不接触为假",
+      "specSections": ["2.5"],
+      "specRows": [8],
+      "coreFunctions": [],
+      "input": {
+        "overlapA": { "shape": "aabb", "x": 0, "y": 0, "w": 10, "h": 10 },
+        "overlapB": { "shape": "aabb", "x": 5, "y": 5, "w": 10, "h": 10 },
+        "separatedA": { "shape": "aabb", "x": 0, "y": 0, "w": 10, "h": 10 },
+        "separatedB": { "shape": "aabb", "x": 11, "y": 0, "w": 10, "h": 10 }
+      },
+      "expectedOutput": { "overlap": true, "separatedByOnePixel": false },
+      "logRequired": true,
+      "logPath": "evidence/logs/collision-query-aabb.jsonl",
+      "recordingRequired": false,
+      "recordingPath": null
+    },
+    {
+      "caseId": "collision-query-circle",
+      "title": "两圆圆心距等于半径之和为真，大于半径之和为假",
+      "specSections": ["2.5"],
+      "specRows": [8],
+      "coreFunctions": [],
+      "input": {
+        "touchA": { "shape": "circle", "x": 0, "y": 0, "r": 10 },
+        "touchB": { "shape": "circle", "x": 30, "y": 0, "r": 20 },
+        "apartB": { "shape": "circle", "x": 31, "y": 0, "r": 20 }
+      },
+      "expectedOutput": { "distanceEqualsSumOfRadii": true, "distanceGreaterThanSumOfRadii": false },
+      "logRequired": true,
+      "logPath": "evidence/logs/collision-query-circle.jsonl",
+      "recordingRequired": false,
+      "recordingPath": null
+    },
+    {
+      "caseId": "collision-query-aabb-circle",
+      "title": "圆心在 AABB 内为真，圆心到矩形距离大于半径为假",
+      "specSections": ["2.5"],
+      "specRows": [8, 9],
+      "coreFunctions": [],
+      "input": {
+        "box": { "shape": "aabb", "x": 0, "y": 0, "w": 20, "h": 20 },
+        "inside": { "shape": "circle", "x": 10, "y": 10, "r": 4 },
+        "outside": { "shape": "circle", "x": 50, "y": 10, "r": 5 }
+      },
+      "expectedOutput": { "centerInsideAabb": true, "distanceGreaterThanRadius": false },
+      "logRequired": true,
+      "logPath": "evidence/logs/collision-query-aabb-circle.jsonl",
+      "recordingRequired": false,
+      "recordingPath": null
+    },
+    {
+      "caseId": "collision-projectile-hit-same-frame",
+      "title": "弹体与目标相交时，同一帧内生命值减 1 且回调已执行",
+      "specSections": ["2.5"],
+      "specRows": [8],
+      "coreFunctions": ["C10"],
+      "input": {
+        "frameIndex": 3,
+        "timestampMs": 3000,
+        "session": {
+          "score": 0,
+          "wave": 1,
+          "shield": 5,
+          "fireCooldownRemainingSec": 0,
+          "invulnerableRemainingSec": 0,
+          "timeFrozen": false
+        },
+        "projectiles": [
+          { "id": "shot", "alive": true, "bounds": { "shape": "circle", "x": 0, "y": 0, "r": 4 } }
+        ],
+        "targets": [
+          {
+            "id": "comet",
+            "alive": true,
+            "collidable": true,
+            "destroyed": false,
+            "hp": 2,
+            "bounds": { "shape": "circle", "x": 4, "y": 0, "r": 4 }
+          }
+        ],
+        "player": { "id": "player", "bounds": { "shape": "circle", "x": 400, "y": 0, "r": 18 } },
+        "protectedObject": { "id": "station", "bounds": { "shape": "circle", "x": 800, "y": 0, "r": 36 } }
+      },
+      "expectedOutput": {
+        "hp": 1,
+        "projectileAlive": false,
+        "score": 0,
+        "reason": "hit",
+        "frameIndex": 3,
+        "onProjectileHitCalledBeforeReturn": true
+      },
+      "logRequired": true,
+      "logPath": "evidence/logs/collision-projectile-hit-same-frame.jsonl",
+      "recordingRequired": false,
+      "recordingPath": null
+    },
+    {
+      "caseId": "collision-destroy-and-score",
+      "title": "波次 3、生命值 1 的目标被击毁后分数变为 75",
+      "specSections": ["2.5", "2.7.1"],
+      "specRows": [8, 13],
+      "coreFunctions": ["C10"],
+      "input": {
+        "frameIndex": 4,
+        "timestampMs": 4000,
+        "session": {
+          "score": 0,
+          "wave": 3,
+          "shield": 5,
+          "fireCooldownRemainingSec": 0,
+          "invulnerableRemainingSec": 0,
+          "timeFrozen": false
+        },
+        "projectiles": [
+          { "id": "shot", "alive": true, "bounds": { "shape": "circle", "x": 0, "y": 0, "r": 4 } }
+        ],
+        "targets": [
+          {
+            "id": "comet",
+            "alive": true,
+            "collidable": true,
+            "destroyed": false,
+            "hp": 1,
+            "bounds": { "shape": "circle", "x": 3, "y": 0, "r": 4 }
+          }
+        ],
+        "player": { "id": "player", "bounds": { "shape": "circle", "x": 400, "y": 0, "r": 18 } },
+        "protectedObject": { "id": "station", "bounds": { "shape": "circle", "x": 800, "y": 0, "r": 36 } }
+      },
+      "expectedOutput": {
+        "hp": 0,
+        "destroyed": true,
+        "collidable": false,
+        "score": 75
+      },
+      "logRequired": true,
+      "logPath": "evidence/logs/collision-destroy-and-score.jsonl",
+      "recordingRequired": false,
+      "recordingPath": null
+    },
+    {
+      "caseId": "collision-shield-player",
+      "title": "非无敌时目标只与玩家相交，同一帧护盾减 1 并进入无敌",
+      "specSections": ["2.5", "2.7.3"],
+      "specRows": [9],
+      "coreFunctions": ["C11"],
+      "input": {
+        "frameIndex": 5,
+        "timestampMs": 5000,
+        "session": {
+          "score": 0,
+          "wave": 1,
+          "shield": 5,
+          "fireCooldownRemainingSec": 0,
+          "invulnerableRemainingSec": 0,
+          "timeFrozen": false
+        },
+        "projectiles": [],
+        "targets": [
+          {
+            "id": "comet",
+            "alive": true,
+            "collidable": true,
+            "destroyed": false,
+            "hp": 2,
+            "bounds": { "shape": "circle", "x": 0, "y": 0, "r": 28 }
+          }
+        ],
+        "player": { "id": "player", "bounds": { "shape": "circle", "x": 10, "y": 0, "r": 18 } },
+        "protectedObject": { "id": "station", "bounds": { "shape": "circle", "x": 400, "y": 0, "r": 36 } }
+      },
+      "expectedOutput": {
+        "shield": 4,
+        "invulnerableRemainingSec": 0.8,
+        "onShieldHitCalledBeforeReturn": true,
+        "destroyed": false,
+        "roles": ["player"]
+      },
+      "logRequired": true,
+      "logPath": "evidence/logs/collision-shield-player.jsonl",
+      "recordingRequired": false,
+      "recordingPath": null
+    },
+    {
+      "caseId": "collision-shield-protected",
+      "title": "非无敌时目标只与被保护对象相交，同一帧护盾减 1 并进入无敌",
+      "specSections": ["2.4", "2.5"],
+      "specRows": [9],
+      "coreFunctions": ["C12"],
+      "input": {
+        "frameIndex": 6,
+        "timestampMs": 6000,
+        "session": {
+          "score": 0,
+          "wave": 1,
+          "shield": 5,
+          "fireCooldownRemainingSec": 0,
+          "invulnerableRemainingSec": 0,
+          "timeFrozen": false
+        },
+        "projectiles": [],
+        "targets": [
+          {
+            "id": "comet",
+            "alive": true,
+            "collidable": true,
+            "destroyed": false,
+            "hp": 2,
+            "bounds": { "shape": "circle", "x": 0, "y": 0, "r": 28 }
+          }
+        ],
+        "player": { "id": "player", "bounds": { "shape": "circle", "x": -400, "y": 0, "r": 18 } },
+        "protectedObject": { "id": "station", "bounds": { "shape": "circle", "x": 10, "y": 0, "r": 36 } }
+      },
+      "expectedOutput": {
+        "shield": 4,
+        "invulnerableRemainingSec": 0.8,
+        "onShieldHitCalledBeforeReturn": true,
+        "destroyed": false,
+        "roles": ["protected"]
+      },
+      "logRequired": true,
+      "logPath": "evidence/logs/collision-shield-protected.jsonl",
+      "recordingRequired": false,
+      "recordingPath": null
+    },
+    {
+      "caseId": "collision-invulnerable-ignores",
+      "title": "无敌剩余 0.5 秒时重叠玩家不扣盾也不重置无敌",
+      "specSections": ["2.5", "2.7.3"],
+      "specRows": [9],
+      "coreFunctions": ["C11"],
+      "input": {
+        "frameIndex": 7,
+        "timestampMs": 7000,
+        "session": {
+          "score": 0,
+          "wave": 1,
+          "shield": 5,
+          "fireCooldownRemainingSec": 0,
+          "invulnerableRemainingSec": 0.5,
+          "timeFrozen": false
+        },
+        "projectiles": [],
+        "targets": [
+          {
+            "id": "comet",
+            "alive": true,
+            "collidable": true,
+            "destroyed": false,
+            "hp": 2,
+            "bounds": { "shape": "circle", "x": 0, "y": 0, "r": 28 }
+          }
+        ],
+        "player": { "id": "player", "bounds": { "shape": "circle", "x": 10, "y": 0, "r": 18 } },
+        "protectedObject": { "id": "station", "bounds": { "shape": "circle", "x": 400, "y": 0, "r": 36 } }
+      },
+      "expectedOutput": {
+        "applied": false,
+        "reason": "invulnerable",
+        "eventCount": 1,
+        "shield": 5,
+        "invulnerableRemainingSec": 0.5,
+        "onShieldHitCalled": false
+      },
+      "logRequired": true,
+      "logPath": "evidence/logs/collision-invulnerable-ignores.jsonl",
+      "recordingRequired": false,
+      "recordingPath": null
+    },
+    {
+      "caseId": "collision-miss",
+      "title": "所有形状互不相交时不产生事件也不改护盾和生命值",
+      "specSections": ["2.5"],
+      "specRows": [8, 9],
+      "coreFunctions": [],
+      "input": {
+        "frameIndex": 8,
+        "timestampMs": 8000,
+        "session": {
+          "score": 0,
+          "wave": 1,
+          "shield": 5,
+          "fireCooldownRemainingSec": 0,
+          "invulnerableRemainingSec": 0,
+          "timeFrozen": false
+        },
+        "projectiles": [
+          { "id": "shot", "alive": true, "bounds": { "shape": "circle", "x": 100, "y": 0, "r": 4 } }
+        ],
+        "targets": [
+          {
+            "id": "comet",
+            "alive": true,
+            "collidable": true,
+            "destroyed": false,
+            "hp": 2,
+            "bounds": { "shape": "circle", "x": 0, "y": 0, "r": 10 }
+          }
+        ],
+        "player": { "id": "player", "bounds": { "shape": "circle", "x": 200, "y": 0, "r": 10 } },
+        "protectedObject": { "id": "station", "bounds": { "shape": "circle", "x": 320, "y": 0, "r": 10 } }
+      },
+      "expectedOutput": {
+        "events": [],
+        "onProjectileHitCalled": false,
+        "onShieldHitCalled": false,
+        "shield": 5,
+        "hp": 2
+      },
+      "logRequired": true,
+      "logPath": "evidence/logs/collision-miss.jsonl",
+      "recordingRequired": false,
+      "recordingPath": null
+    },
+    {
+      "caseId": "collision-logger",
+      "title": "命中时日志钩子在 step 返回前收到与 events 一致的记录",
+      "specSections": ["2.5"],
+      "specRows": [8, 9],
+      "coreFunctions": [],
+      "input": {
+        "frameIndex": 9,
+        "timestampMs": 9000,
+        "session": {
+          "score": 0,
+          "wave": 1,
+          "shield": 5,
+          "fireCooldownRemainingSec": 0,
+          "invulnerableRemainingSec": 0,
+          "timeFrozen": false
+        },
+        "projectiles": [
+          { "id": "shot", "alive": true, "bounds": { "shape": "circle", "x": 0, "y": 0, "r": 4 } }
+        ],
+        "targets": [
+          {
+            "id": "comet",
+            "alive": true,
+            "collidable": true,
+            "destroyed": false,
+            "hp": 2,
+            "bounds": { "shape": "circle", "x": 4, "y": 0, "r": 4 }
+          }
+        ],
+        "player": { "id": "player", "bounds": { "shape": "circle", "x": 400, "y": 0, "r": 18 } },
+        "protectedObject": { "id": "station", "bounds": { "shape": "circle", "x": 800, "y": 0, "r": 36 } }
+      },
+      "expectedOutput": {
+        "loggerCalledBeforeReturn": true,
+        "recordMatchesEvent": true
+      },
+      "logRequired": true,
+      "logPath": "evidence/logs/collision-logger.jsonl",
+      "recordingRequired": false,
+      "recordingPath": null
+    }
+  ]
+}

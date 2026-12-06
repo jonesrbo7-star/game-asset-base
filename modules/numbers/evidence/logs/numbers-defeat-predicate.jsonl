@@ -1,0 +1,1 @@
+{"timestampMs":1,"module":"numbers","caseId":"numbers-defeat-predicate","event":"assert","input":{"shield0":0,"shield1":1},"output":{"shield0":true,"shield1":false}}

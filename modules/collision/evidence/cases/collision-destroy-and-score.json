@@ -1,0 +1,82 @@
+{
+  "caseId": "collision-destroy-and-score",
+  "title": "波次 3、生命值 1 的目标被击毁后分数变为 75",
+  "specSections": [
+    "2.5",
+    "2.7.1"
+  ],
+  "specRows": [
+    8,
+    13
+  ],
+  "coreFunctions": [
+    "C10"
+  ],
+  "input": {
+    "frameIndex": 4,
+    "timestampMs": 4000,
+    "session": {
+      "score": 0,
+      "wave": 3,
+      "shield": 5,
+      "fireCooldownRemainingSec": 0,
+      "invulnerableRemainingSec": 0,
+      "timeFrozen": false
+    },
+    "projectiles": [
+      {
+        "id": "shot",
+        "alive": true,
+        "bounds": {
+          "shape": "circle",
+          "x": 0,
+          "y": 0,
+          "r": 4
+        }
+      }
+    ],
+    "targets": [
+      {
+        "id": "comet",
+        "alive": true,
+        "collidable": true,
+        "destroyed": false,
+        "hp": 1,
+        "bounds": {
+          "shape": "circle",
+          "x": 3,
+          "y": 0,
+          "r": 4
+        }
+      }
+    ],
+    "player": {
+      "id": "player",
+      "bounds": {
+        "shape": "circle",
+        "x": 400,
+        "y": 0,
+        "r": 18
+      }
+    },
+    "protectedObject": {
+      "id": "station",
+      "bounds": {
+        "shape": "circle",
+        "x": 800,
+        "y": 0,
+        "r": 36
+      }
+    }
+  },
+  "expectedOutput": {
+    "hp": 0,
+    "destroyed": true,
+    "collidable": false,
+    "score": 75
+  },
+  "logRequired": true,
+  "logPath": "evidence/logs/collision-destroy-and-score.jsonl",
+  "recordingRequired": false,
+  "recordingPath": null
+}

@@ -1,0 +1,13 @@
+[2026-12-06T08:32:40.780Z] collision evidence start node=v22.23.5
+[2026-12-06T08:32:40.780Z] template https://github.com/jonesrbo7-star/opengame templates/games/comet-guard sha=629a925ad47fb3b35ca33a6b0de1b4fa9e032b4e
+[2026-12-06T08:32:40.780Z] spec PR #2 sha=c46e04299fd3e7a94dccaaffc4dea9e752568894 rows=8,9
+[2026-12-06T08:32:40.781Z] PASS a-projectile-vs-target-within-1-frame spec=8 {"separatedBeforeStep":true,"frame":1,"eventFrame":1,"hpBefore":2,"hpAfter":1,"flash":true,"hitNumber":1,"removed":false,"outputs":["hp","flash","hit-number"]}
+[2026-12-06T08:32:40.782Z] PASS a-fast-projectile-swept-through-target spec=8 {"naiveEndGap":600,"discreteEndWouldMiss":true,"frame":1,"eventFrame":1,"hpAfter":2,"outputs":["hp","flash","hit-number"],"impactX":375}
+[2026-12-06T08:32:40.782Z] PASS b-player-shield-minus-1-and-iframes spec=9 {"frame":1,"victim":"player","shieldBefore":5,"shieldAfter":4,"iframes":0.8,"flash":true}
+[2026-12-06T08:32:40.782Z] PASS b-protected-object-shield-minus-1-and-iframes spec=9 {"victim":"protected","shieldAfter":4,"iframes":0.8,"frame":1}
+[2026-12-06T08:32:40.784Z] PASS b-iframes-block-further-shield-loss spec=9 {"iframesAfterHit":0.8,"immuneStepsAtLeast":78,"shieldHeldDuringIframes":true,"secondCometBlocked":true,"shieldAfterWindow":3,"iframesRestarted":0.775}
+[2026-12-06T08:32:40.785Z] PASS c-no-clip-through-thin-floor spec=2.5 anti-tunnel {"naiveY":4000,"naiveWouldBeBelowFloor":true,"resolvedBottom":99.9999,"floorTop":100,"grounded":true}
+[2026-12-06T08:32:40.785Z] PASS c-no-clip-through-thin-wall spec=2.5 anti-tunnel {"playerRight":69.999,"wallX":70,"moveSpeed":9000,"dt":0.05}
+[2026-12-06T08:32:40.787Z] PASS d-landing-and-optional-jump spec=grounded physics; jump is not C1–C22 {"landedFrame":23,"restBottom":399.9999,"floorTop":400,"takeoffGrounded":false,"shotDuringJump":1,"shotVx":760,"horizontalVx":310,"apexY":294.1665666666667,"restY":381.9999,"landedAgain":true,"horizontalError":0.0000025902742932683322}
+[2026-12-06T08:32:40.790Z] PASS dt-horizontal-displacement-60fps-vs-35fps spec=2.9 module property (not the two-video suite) {"seconds":2,"fast":{"dt":0.016666666666666666,"elapsed":2,"dx":620,"expected":620},"slow":{"dt":0.02857142857142857,"elapsed":2,"dx":619.9999999999998,"expected":620},"absDiff":2.2737367544323206e-13,"ratioOfLonger":3.6673173458585816e-16,"limit":0.1}
+[2026-12-06T08:32:40.790Z] collision evidence PASS

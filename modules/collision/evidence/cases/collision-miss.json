@@ -1,0 +1,80 @@
+{
+  "caseId": "collision-miss",
+  "title": "所有形状互不相交时不产生事件也不改护盾和生命值",
+  "specSections": [
+    "2.5"
+  ],
+  "specRows": [
+    8,
+    9
+  ],
+  "coreFunctions": [],
+  "input": {
+    "frameIndex": 8,
+    "timestampMs": 8000,
+    "session": {
+      "score": 0,
+      "wave": 1,
+      "shield": 5,
+      "fireCooldownRemainingSec": 0,
+      "invulnerableRemainingSec": 0,
+      "timeFrozen": false
+    },
+    "projectiles": [
+      {
+        "id": "shot",
+        "alive": true,
+        "bounds": {
+          "shape": "circle",
+          "x": 100,
+          "y": 0,
+          "r": 4
+        }
+      }
+    ],
+    "targets": [
+      {
+        "id": "comet",
+        "alive": true,
+        "collidable": true,
+        "destroyed": false,
+        "hp": 2,
+        "bounds": {
+          "shape": "circle",
+          "x": 0,
+          "y": 0,
+          "r": 10
+        }
+      }
+    ],
+    "player": {
+      "id": "player",
+      "bounds": {
+        "shape": "circle",
+        "x": 200,
+        "y": 0,
+        "r": 10
+      }
+    },
+    "protectedObject": {
+      "id": "station",
+      "bounds": {
+        "shape": "circle",
+        "x": 320,
+        "y": 0,
+        "r": 10
+      }
+    }
+  },
+  "expectedOutput": {
+    "events": [],
+    "onProjectileHitCalled": false,
+    "onShieldHitCalled": false,
+    "shield": 5,
+    "hp": 2
+  },
+  "logRequired": true,
+  "logPath": "evidence/logs/collision-miss.jsonl",
+  "recordingRequired": false,
+  "recordingPath": null
+}

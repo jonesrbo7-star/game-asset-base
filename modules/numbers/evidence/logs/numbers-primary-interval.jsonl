@@ -1,0 +1,2 @@
+{"timestampMs":1,"module":"numbers","caseId":"numbers-primary-interval","event":"fire-commit","input":{},"output":{"fireCooldownRemainingSec":0.12},"formulaId":"primary-fire-interval-0.12"}
+{"timestampMs":2,"module":"numbers","caseId":"numbers-primary-interval","event":"assert","input":{"tickSec":0.12},"output":{"fireIntervalSec":0.12,"committed":true,"cooldownAfterCommit":0.12,"canFireImmediatelyAfterCommit":false,"canFireAfterTick012":true}}

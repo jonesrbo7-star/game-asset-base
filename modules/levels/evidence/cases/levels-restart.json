@@ -1,0 +1,42 @@
+{
+  "caseId": "levels-restart",
+  "title": "从胜利和失败重新开始都回到初始对局",
+  "specSections": [
+    "2.7.1"
+  ],
+  "specRows": [
+    10,
+    11
+  ],
+  "coreFunctions": [
+    "C16"
+  ],
+  "input": {
+    "from": [
+      "victory",
+      "defeat"
+    ]
+  },
+  "expectedOutput": {
+    "fromVictory": {
+      "phase": "wave",
+      "score": 0,
+      "wave": 1,
+      "shield": 5,
+      "weaponId": "primary",
+      "targetsLength": 0
+    },
+    "fromDefeat": {
+      "phase": "wave",
+      "score": 0,
+      "wave": 1,
+      "shield": 5,
+      "weaponId": "primary",
+      "targetsLength": 0
+    }
+  },
+  "logRequired": true,
+  "logPath": "evidence/logs/levels-restart.jsonl",
+  "recordingRequired": false,
+  "recordingPath": null
+}

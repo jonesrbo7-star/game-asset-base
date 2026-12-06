@@ -1,0 +1,29 @@
+{
+  "caseId": "levels-wave10-exit-not-victory",
+  "title": "第 10 波有目标离场而未全部击毁时不得胜利",
+  "specSections": [
+    "2.7.3"
+  ],
+  "specRows": [
+    11
+  ],
+  "coreFunctions": [
+    "C14"
+  ],
+  "input": {
+    "wave": 10,
+    "shield": 4,
+    "spawnedThisWave": 25,
+    "exitedNotDestroyed": 1,
+    "destroyedTargets": 24
+  },
+  "expectedOutput": {
+    "phase": "wave",
+    "wave": 10,
+    "blockedVictory": true
+  },
+  "logRequired": true,
+  "logPath": "evidence/logs/levels-wave10-exit-not-victory.jsonl",
+  "recordingRequired": false,
+  "recordingPath": null
+}

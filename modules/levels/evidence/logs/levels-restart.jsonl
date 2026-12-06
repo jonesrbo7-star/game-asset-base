@@ -1,0 +1,5 @@
+{"timestampMs":1,"module":"levels","event":"phase","input":{"action":"start"},"output":{"phase":"wave","weaponId":"primary"},"caseId":"levels-restart"}
+{"timestampMs":2,"module":"levels","event":"restart","input":{},"output":{"phase":"wave","score":0,"wave":1,"shield":5,"weaponId":"primary","targetsLength":0},"caseId":"levels-restart"}
+{"timestampMs":3,"module":"levels","event":"phase","input":{"action":"start"},"output":{"phase":"wave","weaponId":"primary"},"caseId":"levels-restart"}
+{"timestampMs":4,"module":"levels","event":"restart","input":{},"output":{"phase":"wave","score":0,"wave":1,"shield":5,"weaponId":"primary","targetsLength":0},"caseId":"levels-restart"}
+{"timestampMs":5,"module":"levels","caseId":"levels-restart","event":"assert","input":{"from":["victory","defeat"]},"output":{"fromVictory":{"phase":"wave","score":0,"wave":1,"shield":5,"weaponId":"primary","targetsLength":0},"fromDefeat":{"phase":"wave","score":0,"wave":1,"shield":5,"weaponId":"primary","targetsLength":0}}}

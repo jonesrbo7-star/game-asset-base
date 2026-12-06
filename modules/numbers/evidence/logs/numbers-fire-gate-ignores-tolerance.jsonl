@@ -1,0 +1,2 @@
+{"timestampMs":1,"module":"numbers","caseId":"numbers-fire-gate-ignores-tolerance","event":"fire-commit","input":{},"output":{"fireCooldownRemainingSec":0.12},"formulaId":"primary-fire-interval-0.12"}
+{"timestampMs":2,"module":"numbers","caseId":"numbers-fire-gate-ignores-tolerance","event":"assert","input":{"tickSec":0.1},"output":{"canFireAfterTick010":false}}

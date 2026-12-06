@@ -1,0 +1,175 @@
+
+> test
+> node --test test/hitbox.test.js test/sweep.test.js test/combat.test.js test/physics.test.js test/evidence.test.js
+
+TAP version 13
+# Subtest: projectile hit outputs appear in the same frame the hitboxes meet
+ok 1 - projectile hit outputs appear in the same frame the hitboxes meet
+  ---
+  duration_ms: 1.63231
+  type: 'test'
+  ...
+# Subtest: a fast projectile cannot skip through a lava comet
+ok 2 - a fast projectile cannot skip through a lava comet
+  ---
+  duration_ms: 0.320923
+  type: 'test'
+  ...
+# Subtest: a projectile stops on terrain and does not damage a target behind the wall
+ok 3 - a projectile stops on terrain and does not damage a target behind the wall
+  ---
+  duration_ms: 0.799351
+  type: 'test'
+  ...
+# Subtest: destroying a comet removes it and still counts as a same-frame hit output
+ok 4 - destroying a comet removes it and still counts as a same-frame hit output
+  ---
+  duration_ms: 0.18733
+  type: 'test'
+  ...
+# Subtest: player contact reduces shield by 1 and starts 0.8s i-frames in that frame
+ok 5 - player contact reduces shield by 1 and starts 0.8s i-frames in that frame
+  ---
+  duration_ms: 0.357425
+  type: 'test'
+  ...
+# Subtest: protected-object contact reduces the same shield and starts i-frames
+ok 6 - protected-object contact reduces the same shield and starts i-frames
+  ---
+  duration_ms: 0.295477
+  type: 'test'
+  ...
+# Subtest: overlap never leaves both shield and i-frames unchanged, and i-frames block further hits
+ok 7 - overlap never leaves both shield and i-frames unchanged, and i-frames block further hits
+  ---
+  duration_ms: 1.94537
+  type: 'test'
+  ...
+# Subtest: two comets in one frame reduce shield only once
+ok 8 - two comets in one frame reduce shield only once
+  ---
+  duration_ms: 0.210169
+  type: 'test'
+  ...
+# Subtest: a comet that sweeps through the player still spends shield in that frame
+ok 9 - a comet that sweeps through the player still spends shield in that frame
+  ---
+  duration_ms: 0.472088
+  type: 'test'
+  ...
+# Subtest: a comet cannot pass a wall to hit the player on the other side
+ok 10 - a comet cannot pass a wall to hit the player on the other side
+  ---
+  duration_ms: 0.73434
+  type: 'test'
+  ...
+# Subtest: write timestamped collision evidence from this run
+ok 11 - write timestamped collision evidence from this run
+  ---
+  duration_ms: 11.399021
+  type: 'test'
+  ...
+# Subtest: hitbox roles cover player, lava comet, projectile, protected object, and terrain
+ok 12 - hitbox roles cover player, lava comet, projectile, protected object, and terrain
+  ---
+  duration_ms: 1.049234
+  type: 'test'
+  ...
+# Subtest: player, comet, projectile, protected, and terrain overlap only when their hitboxes meet
+ok 13 - player, comet, projectile, protected, and terrain overlap only when their hitboxes meet
+  ---
+  duration_ms: 0.238394
+  type: 'test'
+  ...
+# Subtest: the player lands on the floor and does not fall through it
+ok 14 - the player lands on the floor and does not fall through it
+  ---
+  duration_ms: 3.651653
+  type: 'test'
+  ...
+# Subtest: a long fall still stops on a thin floor
+ok 15 - a long fall still stops on a thin floor
+  ---
+  duration_ms: 0.268031
+  type: 'test'
+  ...
+# Subtest: horizontal movement cannot tunnel through a thin wall
+ok 16 - horizontal movement cannot tunnel through a thin wall
+  ---
+  duration_ms: 0.59805
+  type: 'test'
+  ...
+# Subtest: the player cannot walk through the protected object's solid footprint
+ok 17 - the player cannot walk through the protected object's solid footprint
+  ---
+  duration_ms: 2.640444
+  type: 'test'
+  ...
+# Subtest: jump launches from the ground, lands again, and does not block horizontal move, aim, or fire
+ok 18 - jump launches from the ground, lands again, and does not block horizontal move, aim, or fire
+  ---
+  duration_ms: 1.447184
+  type: 'test'
+  ...
+# Subtest: up and down do not replace horizontal movement or act as jump
+ok 19 - up and down do not replace horizontal movement or act as jump
+  ---
+  duration_ms: 0.232241
+  type: 'test'
+  ...
+# Subtest: horizontal displacement stays within 10% across 60fps and 35fps
+ok 20 - horizontal displacement stays within 10% across 60fps and 35fps
+  ---
+  duration_ms: 1.812402
+  type: 'test'
+  ...
+# Subtest: swept circle hits a target the segment passes through
+ok 21 - swept circle hits a target the segment passes through
+  ---
+  duration_ms: 0.569525
+  type: 'test'
+  ...
+# Subtest: swept circle misses a target beside the segment
+ok 22 - swept circle misses a target beside the segment
+  ---
+  duration_ms: 0.140799
+  type: 'test'
+  ...
+# Subtest: a fast circle cannot tunnel through a thin floor
+ok 23 - a fast circle cannot tunnel through a thin floor
+  ---
+  duration_ms: 0.381733
+  type: 'test'
+  ...
+# Subtest: a fast circle cannot tunnel through a thin wall
+ok 24 - a fast circle cannot tunnel through a thin wall
+  ---
+  duration_ms: 0.142623
+  type: 'test'
+  ...
+# Subtest: a circle sliding above a platform does not snag on it
+ok 25 - a circle sliding above a platform does not snag on it
+  ---
+  duration_ms: 0.160025
+  type: 'test'
+  ...
+# Subtest: already overlapping circles report contact at t = 0
+ok 26 - already overlapping circles report contact at t = 0
+  ---
+  duration_ms: 0.082995
+  type: 'test'
+  ...
+1..26
+# tests 26
+# suites 0
+# pass 26
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 115.437858
+npm notice
+npm notice New major version of npm available! 10.9.9 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

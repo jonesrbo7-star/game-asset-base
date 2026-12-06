@@ -1,0 +1,6 @@
+{"timestampMs":1,"module":"numbers","caseId":"numbers-restart","event":"fire-commit","input":{},"output":{"fireCooldownRemainingSec":0.12},"formulaId":"primary-fire-interval-0.12"}
+{"timestampMs":2,"module":"numbers","caseId":"numbers-restart","event":"shield-hit","input":{"shield":3},"output":{"applied":true,"shield":2,"previousShield":3,"invulnerableRemainingSec":0.8,"defeat":false},"formulaId":"shield-minus-one"}
+{"timestampMs":3,"module":"numbers","caseId":"numbers-restart","event":"invulnerability-start","input":{"shield":3},"output":{"invulnerableRemainingSec":0.8},"formulaId":"invulnerable-0.8"}
+{"timestampMs":4,"module":"numbers","caseId":"numbers-restart","event":"timer-frozen","input":{"frozen":true},"output":{"timeFrozen":true},"formulaId":"timer-frozen"}
+{"timestampMs":5,"module":"numbers","caseId":"numbers-restart","event":"reset","input":{},"output":{"score":0,"wave":1,"shield":5,"fireCooldownRemainingSec":0,"invulnerableRemainingSec":0,"timeFrozen":false},"formulaId":"initial-0-1-5"}
+{"timestampMs":6,"module":"numbers","caseId":"numbers-restart","event":"assert","input":{"score":80,"wave":4,"shield":3},"output":{"score":0,"wave":1,"shield":5,"fireCooldownRemainingSec":0,"invulnerableRemainingSec":0,"timeFrozen":false}}

@@ -1,0 +1,3 @@
+{"timestampMs":1,"module":"levels","event":"phase","input":{"action":"start"},"output":{"phase":"wave","weaponId":"primary"},"caseId":"levels-victory-wave-10"}
+{"timestampMs":2,"module":"levels","event":"victory","input":{},"output":{"phase":"victory","score":0,"wave":10,"shield":5},"caseId":"levels-victory-wave-10"}
+{"timestampMs":3,"module":"levels","caseId":"levels-victory-wave-10","event":"assert","input":{"wave":10,"shield":5,"spawnedThisWave":25,"destroyedTargets":25},"output":{"phase":"victory","wave":10,"shield":5}}

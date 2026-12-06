@@ -1,0 +1,30 @@
+{
+  "caseId": "numbers-restart",
+  "title": "重置后回到分数 0、波次 1、护盾 5",
+  "specSections": [
+    "2.7.1"
+  ],
+  "specRows": [
+    11
+  ],
+  "coreFunctions": [
+    "C16"
+  ],
+  "input": {
+    "score": 80,
+    "wave": 4,
+    "shield": 3
+  },
+  "expectedOutput": {
+    "score": 0,
+    "wave": 1,
+    "shield": 5,
+    "fireCooldownRemainingSec": 0,
+    "invulnerableRemainingSec": 0,
+    "timeFrozen": false
+  },
+  "logRequired": true,
+  "logPath": "evidence/logs/numbers-restart.jsonl",
+  "recordingRequired": false,
+  "recordingPath": null
+}

@@ -1,0 +1,70 @@
+{
+  "caseId": "ai-entry-sides",
+  "title": "左右两侧入场",
+  "specSections": [
+    "2.4",
+    "2.7.5"
+  ],
+  "specRows": [
+    2
+  ],
+  "coreFunctions": [],
+  "input": {
+    "playfield": {
+      "width": 1280,
+      "height": 720
+    },
+    "protectedObject": {
+      "x": 640,
+      "y": 396
+    },
+    "spawnIndexFrom": 0,
+    "spawnIndexTo": 9
+  },
+  "expectedOutput": {
+    "entrySides": [
+      "left",
+      "right",
+      "left",
+      "right",
+      "left",
+      "right",
+      "left",
+      "right",
+      "left",
+      "right"
+    ],
+    "xs": [
+      -28,
+      1308,
+      -28,
+      1308,
+      -28,
+      1308,
+      -28,
+      1308,
+      -28,
+      1308
+    ],
+    "ys": [
+      180,
+      270,
+      360,
+      450,
+      180,
+      270,
+      360,
+      450,
+      180,
+      270
+    ],
+    "allSideEntry": true,
+    "bothSidesPresent": true,
+    "policy": "horizontal-sides",
+    "radius": 28
+  },
+  "logRequired": true,
+  "logPath": "evidence/logs/ai-entry-sides.jsonl",
+  "recordingRequired": false,
+  "recordingPath": null
+}
