@@ -1,0 +1,4 @@
+{"wallTime":"2026-12-06T14:23:58.054Z","note":"start","id":"exit-reached","title":"到达受保护出口时发出一次事件，事件不含生命或星级"}
+{"wallTime":"2026-12-06T14:23:58.054Z","note":"event","event":{"type":"exit-reached","enemyId":"slip-marcher","pathId":"lane-east","entranceId":"east-gate","exitId":"postern","time":2,"seq":0}}
+{"wallTime":"2026-12-06T14:23:58.054Z","note":"exit","body":{"id":"slip-marcher","kind":"enemy","alive":true,"flying":false,"shape":"circle","x":40,"y":0,"radius":3,"halfWidth":0,"halfHeight":0,"speed":25,"vx":0,"vy":0,"pathId":"lane-east","pathDistance":40,"exited":true,"blocks":false,"blockRadius":3,"slots":1,"barracksId":null,"solid":false,"immovable":false,"moveTarget":null,"hitKinds":null,"stopOnHit":true,"engagingPathIds":[]},"exits":[{"type":"exit-reached","enemyId":"slip-marcher","pathId":"lane-east","entranceId":"east-gate","exitId":"postern","time":2,"seq":0}]}
+{"wallTime":"2026-12-06T14:23:58.054Z","note":"pass","id":"exit-reached"}

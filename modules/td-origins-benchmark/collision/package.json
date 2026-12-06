@@ -1,0 +1,13 @@
+{
+  "name": "td-benchmark-collision",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Collision detection and physics feedback for the new tower-defense project.",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
