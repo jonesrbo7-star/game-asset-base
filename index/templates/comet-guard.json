@@ -1,0 +1,78 @@
+{
+  "id": "comet-guard",
+  "title": "Comet Guard",
+  "genre": "shooter",
+  "engine": "HTML5 Canvas 2D",
+  "author": "",
+  "description": "Defend a luminous orbital station in a painted starfield. Fly an interceptor, shatter molten comets and survive escalating waves.",
+  "sourceUrl": "",
+  "license": "",
+  "sourceCommit": "629a925ad47fb3b35ca33a6b0de1b4fa9e032b4e",
+  "sourceRepository": "https://github.com/jonesrbo7-star/opengame",
+  "sourcePath": "templates/games/comet-guard",
+  "catalogNote": "This record is from templates/games at the commit above. It is not a row in web/catalog/hyperframes.json or web/catalog/metadata.json.",
+  "directoryStructure": {
+    "entryCount": 36,
+    "summary": "templates/games/comet-guard/{game.json, index.html, cover.webp, assets/, heroes/, skins/{candy,forest,sea}/assets/, themes/}",
+    "tree": [
+      "game.json",
+      "index.html",
+      "cover.webp",
+      "assets/interceptor.webp",
+      "assets/meteor.webp",
+      "assets/nebula.webp",
+      "assets/station.webp",
+      "heroes/h0.webp",
+      "heroes/h1.webp",
+      "skins/candy/assets/interceptor.webp",
+      "skins/candy/assets/meteor.webp",
+      "skins/candy/assets/nebula.webp",
+      "skins/candy/assets/station.webp",
+      "skins/forest/assets/interceptor.webp",
+      "skins/forest/assets/meteor.webp",
+      "skins/forest/assets/nebula.webp",
+      "skins/forest/assets/station.webp",
+      "skins/sea/assets/interceptor.webp",
+      "skins/sea/assets/meteor.webp",
+      "skins/sea/assets/nebula.webp",
+      "skins/sea/assets/station.webp",
+      "themes/candy.webp",
+      "themes/forest.webp",
+      "themes/original.webp",
+      "themes/sea.webp"
+    ]
+  },
+  "designFiles": {
+    "plan.md": {"exists": false, "path": ""},
+    "assets.csv": {"exists": false, "path": ""},
+    "verification.md": {"exists": false, "path": ""},
+    "README": {"exists": false, "path": ""},
+    "LICENSE": {"exists": false, "path": ""},
+    "package.json": {"exists": false, "path": ""}
+  },
+  "artStyle": "painted non-pixel 2D, top-down",
+  "logicLayerAssessment": "rewrite",
+  "gapSummary": "Comet Guard is a painted, non-pixel 2D shooter, but its camera and rules are a single-screen top-down station defense, so it does not meet a high-precision side-scrolling shooter without replacing the gameplay layer and the top-down presentation.",
+  "evidence": [
+    {
+      "claim": "Engine is vanilla HTML5 Canvas 2D with Web Audio oscillators in the same page. No package.json, project file, or third-party engine import exists in the directory.",
+      "where": "templates/games/comet-guard/index.html: canvas.getContext('2d', {alpha:false}); AudioContext oscillators in tone(); the whole game is one script in index.html. Directory listing has no package.json, Unity, Godot, or Phaser/Pixi files."
+    },
+    {
+      "claim": "The playfield is a fixed 2D arena. The ship moves in x and y inside the canvas. The station stays at the center. Comets spawn on a circle and fly inward. Nothing scrolls the world sideways.",
+      "where": "index.html reset() sets ship to {x:W*.5, y:H*.77}. update() integrates WASD dx/dy and clamps to the canvas. spawn() uses a random angle around (W/2, H*.48) and a velocity toward that point. draw() paints the nebula as a static cover and draws the station at (W/2, H*.48). No camera or scroll variable."
+    },
+    {
+      "claim": "game.json labels the viewpoint top-down and the genre shooter. Catalog style is the string minimal. Tags include format-2d plus mechanic-shooting-fps and mechanic-roguelike-td, which the code does not implement.",
+      "where": "game.json genre and genreId are shooter; style is minimal; orientation is landscape; remix.heroAi.view is top-down; themeAi station view is top-down and the interceptor description says nose pointing up. tagIds include format-2d, mechanic-shooting-fps, mechanic-roguelike-td. index.html has no first-person camera and no run-based roguelike loop."
+    },
+    {
+      "claim": "In-game art is painted illustration with smooth gradients, not pixel art, and the ships and station are drawn from above. Sprite sources are modest rasters, not a documented high-resolution pipeline.",
+      "where": "Git LFS objects at this commit, sizes matching the pointer size lines: assets/interceptor.webp 258x360, assets/meteor.webp 332x339, assets/station.webp 341x360, assets/nebula.webp 800x450, heroes/h0.webp and heroes/h1.webp 258x360, cover.webp 640x360 stored directly in git. The same nose-up painted treatment appears on skins/candy/assets/interceptor.webp. game.json description calls the backdrop a painted starfield. On-screen draw sizes in draw() are smaller (ship 69x83, station 145x145)."
+    },
+    {
+      "claim": "author, license, and sourceUrl are absent. plan.md, assets.csv, and verification.md are absent.",
+      "where": "game.json and index.html contain no author, license, or URL. The directory tree at 629a925ad47fb3b35ca33a6b0de1b4fa9e032b4e has 36 entries and none of those design or manifest files."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "jingyang-ridge",
+  "title": "Jingyang Ridge",
+  "genre": "casual",
+  "engine": "HTML5 Canvas 2D",
+  "author": "",
+  "description": "Wu Song meets the white-browed tiger on Jingyang Ridge, painted in ink wash. Read the pounce, swipe and tail-sweep tells, dodge into a safe lane and punish the tiger while it recovers.",
+  "sourceUrl": "",
+  "license": "",
+  "sourceCommit": "629a925ad47fb3b35ca33a6b0de1b4fa9e032b4e",
+  "sourceRepository": "https://github.com/jonesrbo7-star/opengame",
+  "sourcePath": "templates/games/jingyang-ridge",
+  "catalogNote": "This record is from templates/games at the commit above. It is not a row in web/catalog/hyperframes.json or web/catalog/metadata.json. genre is the game.json genre field (casual); genreId in that file is arcade. It is not counted as a clear side-scrolling beat-em-up.",
+  "directoryStructure": {
+    "entryCount": 4,
+    "summary": "templates/games/jingyang-ridge/{game.json, index.html, cover.webp}",
+    "tree": [
+      "game.json",
+      "index.html",
+      "cover.webp"
+    ]
+  },
+  "designFiles": {
+    "plan.md": {"exists": false, "path": ""},
+    "assets.csv": {"exists": false, "path": ""},
+    "verification.md": {"exists": false, "path": ""},
+    "README": {"exists": false, "path": ""},
+    "LICENSE": {"exists": false, "path": ""},
+    "package.json": {"exists": false, "path": ""}
+  },
+  "artStyle": "procedural ink-wash 2D, fixed scene, fighter drawn from behind",
+  "logicLayerAssessment": "rewrite",
+  "gapSummary": "Jingyang Ridge is an ink-wash melee duel, but the playfield is a fixed three-lane boss fight with the fighter drawn from behind, so it does not meet a side-scrolling beat-em-up without replacing the camera and the lane-dodge rules.",
+  "evidence": [
+    {
+      "claim": "Engine is vanilla HTML5 Canvas 2D with Web Audio oscillators in the same page. No package.json or third-party engine import exists in the directory.",
+      "where": "templates/games/jingyang-ridge/index.html gets a 2d context with getContext('2d') and synthesizes tones with AudioContext. The git tree at 629a925ad47fb3b35ca33a6b0de1b4fa9e032b4e contains only game.json, index.html, and cover.webp."
+    },
+    {
+      "claim": "The fight is a fixed three-lane boss duel, not a side-scrolling stage. The player steps between lanes -1, 0, and 1. The tiger telegraphs pounce, swipe, and tail-sweep, then the player strikes during recover. The camera never scrolls.",
+      "where": "index.html lanes=[-1,0,1]; dodge() changes player.lane; laneX() places a lane at W/2 plus a horizontal offset; moves are pounce, swipe, and sweep; strike() lands only when the tiger phase is recover or stun and the lanes are close. draw() paints a static hill background. No scroll or camera variable."
+    },
+    {
+      "claim": "The in-game figures are not a side view. The player is drawn as a back-view figure at the bottom of the screen. The tiger faces the viewer. game.json style is anime and tag format-anime; the Chinese description and the draw comment call the scene ink wash. cover.webp is a separate 1280x720 painted poster and is not drawn by the canvas loop.",
+      "where": "index.html comment 'back view figure' in drawPlayer(); drawTiger() paints a face with eyes and the character 王; comment 'drawing (ink wash)' and paper/ink colors. game.json style is anime, genre is casual, genreId is arcade, tagIds are platform-web, genre-arcade, mechanic-action-arcade, format-anime, format-landscape. The script does not load cover.webp."
+    },
+    {
+      "claim": "author, license, and sourceUrl are absent. plan.md, assets.csv, and verification.md are absent.",
+      "where": "game.json and index.html contain no author, license, or URL. The directory listing has none of those design files."
+    }
+  ]
+}

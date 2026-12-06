@@ -1,0 +1,37 @@
+{
+  "source": "https://github.com/jonesrbo7-star/opengame@629a925ad47fb3b35ca33a6b0de1b4fa9e032b4e (web/catalog/hyperframes.json, web/catalog/metadata.json)",
+  "syncedAt": "2026-12-06T15:32:56+08:00",
+  "total": 0,
+  "categoryCounts": {
+    "beat-em-up": 0,
+    "side-scrolling-shooter": 0
+  },
+  "templates": [],
+  "templatesGames": [
+    {
+      "id": "comet-guard",
+      "sourcePath": "templates/games/comet-guard",
+      "index": "index/templates/comet-guard.json",
+      "sourceCommit": "629a925ad47fb3b35ca33a6b0de1b4fa9e032b4e",
+      "note": "Read from templates/games. Not a row in hyperframes.json or metadata.json, and not counted in total or categoryCounts. Top-down station defense, not a side-scrolling shooter."
+    },
+    {
+      "id": "jingyang-ridge",
+      "sourcePath": "templates/games/jingyang-ridge",
+      "index": "index/templates/jingyang-ridge.json",
+      "sourceCommit": "629a925ad47fb3b35ca33a6b0de1b4fa9e032b4e",
+      "note": "Read from templates/games. Not a row in hyperframes.json or metadata.json, and not counted in total or categoryCounts. Fixed three-lane ink-wash boss duel, not a side-scrolling beat-em-up."
+    }
+  ],
+  "templatesGamesScan": {
+    "syncedAt": "2026-12-06T20:18:34+08:00",
+    "sourceCommit": "629a925ad47fb3b35ca33a6b0de1b4fa9e032b4e",
+    "sourcePath": "templates/games",
+    "directoriesWithGameJson": 378,
+    "clearMatches": {
+      "beat-em-up": 0,
+      "side-scrolling-shooter": 0
+    },
+    "note": "Clear matches require game.json plus playable source or a design doc that confirms a side-scrolling brawler or side-scrolling shooter. Jingyang Ridge and Comet Guard are indexed above and are not included in these counts. Close calls are listed in index/README.md."
+  }
+}
