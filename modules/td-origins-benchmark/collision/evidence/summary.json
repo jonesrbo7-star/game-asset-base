@@ -1,0 +1,64 @@
+{
+  "ok": true,
+  "module": "modules/td-origins-benchmark/collision",
+  "caseCount": 9,
+  "passed": 9,
+  "failed": 0,
+  "cases": [
+    {
+      "id": "hitboxes",
+      "ok": true,
+      "error": null,
+      "log": "evidence/logs/hitboxes.jsonl"
+    },
+    {
+      "id": "path-follow",
+      "ok": true,
+      "error": null,
+      "log": "evidence/logs/path-follow.jsonl"
+    },
+    {
+      "id": "exit-reached",
+      "ok": true,
+      "error": null,
+      "log": "evidence/logs/exit-reached.jsonl"
+    },
+    {
+      "id": "barracks-blocks",
+      "ok": true,
+      "error": null,
+      "log": "evidence/logs/barracks-blocks.jsonl"
+    },
+    {
+      "id": "reinforcement-blocks",
+      "ok": true,
+      "error": null,
+      "log": "evidence/logs/reinforcement-blocks.jsonl"
+    },
+    {
+      "id": "flying-ignores-blockers",
+      "ok": true,
+      "error": null,
+      "log": "evidence/logs/flying-ignores-blockers.jsonl"
+    },
+    {
+      "id": "rally-reset",
+      "ok": true,
+      "error": null,
+      "log": "evidence/logs/rally-reset.jsonl"
+    },
+    {
+      "id": "anti-tunnel",
+      "ok": true,
+      "error": null,
+      "log": "evidence/logs/anti-tunnel.jsonl"
+    },
+    {
+      "id": "blocker-death-respawn",
+      "ok": true,
+      "error": null,
+      "log": "evidence/logs/blocker-death-respawn.jsonl"
+    }
+  ],
+  "generatedAt": "2026-12-06T14:23:58.058Z"
+}
