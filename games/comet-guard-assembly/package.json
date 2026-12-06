@@ -1,0 +1,6 @@
+{
+  "name": "comet-guard-assembly",
+  "private": true,
+  "type": "module",
+  "description": "Side-scrolling shooter assembly. Imports the official modules; it does not replace them."
+}

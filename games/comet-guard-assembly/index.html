@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>彗星守卫 · 横版总装</title>
+  <link rel="stylesheet" href="./css/game.css">
+</head>
+<body>
+  <div id="app">
+    <div id="stage">
+      <canvas id="view" width="1280" height="720" aria-label="彗星守卫战场"></canvas>
+      <div id="overlay-start" class="overlay">
+        <div class="card">
+          <p class="eyebrow">横版守点</p>
+          <h1>守住最后的光</h1>
+          <p>在横版星轨上拦截熔岩彗星，保护轨道空间站，从第 1 波打到第 10 波。</p>
+          <ul class="controls">
+            <li>WASD 或方向键移动</li>
+            <li>鼠标瞄准，按住左键发射主炮或副武器</li>
+            <li>空格：自动瞄准最近目标并发射</li>
+            <li>Q 或「副武器」切换武器，开局是主炮</li>
+            <li>P 或 Esc 暂停，再按继续；R 重新开始</li>
+          </ul>
+          <button id="btn-start" class="primary" type="button">开始并开启声音</button>
+        </div>
+      </div>
+      <div id="overlay-pause" class="overlay" hidden>
+        <div class="card">
+          <h2 id="pause-title">暂停</h2>
+          <p id="pause-body"></p>
+          <button id="btn-resume" class="primary" type="button">继续</button>
+          <button id="btn-restart-pause" type="button">重新开始</button>
+        </div>
+      </div>
+      <div id="overlay-end" class="overlay" hidden>
+        <div class="card">
+          <h2 id="end-title"></h2>
+          <p id="end-body"></p>
+          <p id="end-stats"></p>
+          <button id="btn-restart-end" class="primary" type="button">重新开始</button>
+        </div>
+      </div>
+    </div>
+    <footer id="dock">
+      <button id="btn-pause" type="button">暂停</button>
+      <button id="btn-weapon" type="button">副武器</button>
+      <button id="btn-restart" type="button">重新开始</button>
+      <button id="btn-fullscreen" type="button">全屏</button>
+      <button id="btn-sound" type="button">开启声音</button>
+      <button id="btn-mute" type="button">静音</button>
+      <label class="slider">音量
+        <input id="volume" type="range" min="0" max="1" step="0.01" value="0.8">
+      </label>
+      <p id="fault" hidden></p>
+      <p class="note">总装只调用官方模块，不另写数值、碰撞、AI 或关卡规则。</p>
+    </footer>
+  </div>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
