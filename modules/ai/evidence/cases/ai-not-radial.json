@@ -1,0 +1,59 @@
+{
+  "caseId": "ai-not-radial",
+  "title": "不是俯视圆周入场",
+  "specSections": [
+    "2.4",
+    "2.7.5"
+  ],
+  "specRows": [
+    2
+  ],
+  "coreFunctions": [],
+  "input": {
+    "playfield": {
+      "width": 1280,
+      "height": 720
+    },
+    "protectedObject": {
+      "x": 640,
+      "y": 396
+    },
+    "planSpawnIndex": 0,
+    "radialSample": {
+      "policy": "radial-topdown",
+      "entrySide": "left",
+      "x": -28,
+      "y": 180,
+      "vx": 90,
+      "vy": 0,
+      "radius": 28
+    },
+    "negativeYSample": {
+      "policy": "horizontal-sides",
+      "entrySide": "left",
+      "x": -28,
+      "y": -1,
+      "vx": 90,
+      "vy": 0,
+      "radius": 28
+    },
+    "outwardSample": {
+      "policy": "horizontal-sides",
+      "entrySide": "left",
+      "x": -28,
+      "y": 180,
+      "vx": -10,
+      "vy": 0,
+      "radius": 28
+    }
+  },
+  "expectedOutput": {
+    "radialTopdownIsSideEntry": false,
+    "negativeYIsSideEntry": false,
+    "plannedPolicy": "horizontal-sides"
+  },
+  "logRequired": true,
+  "logPath": "evidence/logs/ai-not-radial.jsonl",
+  "recordingRequired": false,
+  "recordingPath": null
+}

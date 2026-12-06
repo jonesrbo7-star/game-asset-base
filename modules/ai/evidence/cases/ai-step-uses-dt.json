@@ -1,0 +1,34 @@
+{
+  "caseId": "ai-step-uses-dt",
+  "title": "步进使用调用方传入的时间增量",
+  "specSections": [
+    "2.9"
+  ],
+  "specRows": [],
+  "coreFunctions": [],
+  "input": {
+    "playfield": {
+      "width": 1280,
+      "height": 720
+    },
+    "protectedObject": {
+      "x": 640,
+      "y": 396
+    },
+    "spawnIndex": 0,
+    "dtSecZero": 0,
+    "dtSecHalf": 0.5,
+    "dtSecFull": 1,
+    "negativeDtSec": -0.01,
+    "tolerance": 0.000001
+  },
+  "expectedOutput": {
+    "zeroDtPositionUnchanged": true,
+    "halfDisplacementMatches": true,
+    "tolerance": 0.000001
+  },
+  "logRequired": true,
+  "logPath": "evidence/logs/ai-step-uses-dt.jsonl",
+  "recordingRequired": false,
+  "recordingPath": null
+}
