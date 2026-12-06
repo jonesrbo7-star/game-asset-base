@@ -1,0 +1,45 @@
+{
+  "caseId": "numbers-score-delta-waves-1-to-10",
+  "title": "第 1 到第 10 波击毁加分",
+  "specSections": [
+    "2.7.1"
+  ],
+  "specRows": [
+    13
+  ],
+  "coreFunctions": [
+    "C10"
+  ],
+  "input": {
+    "waves": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  "expectedOutput": {
+    "scoreDeltaOnDestroy": [
+      25,
+      50,
+      75,
+      100,
+      125,
+      150,
+      175,
+      200,
+      225,
+      250
+    ]
+  },
+  "logRequired": true,
+  "logPath": "evidence/logs/numbers-score-delta-waves-1-to-10.jsonl",
+  "recordingRequired": false,
+  "recordingPath": null
+}

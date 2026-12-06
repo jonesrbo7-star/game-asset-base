@@ -1,0 +1,27 @@
+{
+  "caseId": "numbers-primary-interval",
+  "title": "主炮间隔为 0.12 秒，提交后须等满冷却",
+  "specSections": [
+    "2.7.4"
+  ],
+  "specRows": [
+    12
+  ],
+  "coreFunctions": [
+    "C7"
+  ],
+  "input": {
+    "tickSec": 0.12
+  },
+  "expectedOutput": {
+    "fireIntervalSec": 0.12,
+    "committed": true,
+    "cooldownAfterCommit": 0.12,
+    "canFireImmediatelyAfterCommit": false,
+    "canFireAfterTick012": true
+  },
+  "logRequired": true,
+  "logPath": "evidence/logs/numbers-primary-interval.jsonl",
+  "recordingRequired": false,
+  "recordingPath": null
+}

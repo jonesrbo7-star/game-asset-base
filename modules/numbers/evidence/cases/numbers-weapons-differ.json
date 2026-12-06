@@ -1,0 +1,45 @@
+{
+  "caseId": "numbers-weapons-differ",
+  "title": "主炮单发直线，副武器三发散射，弹速相同",
+  "specSections": [
+    "2.7.4"
+  ],
+  "specRows": [
+    12
+  ],
+  "coreFunctions": [
+    "C7",
+    "C8"
+  ],
+  "input": {
+    "origin": {
+      "x": 12,
+      "y": 34
+    },
+    "aimAngleRad": 0.4
+  },
+  "expectedOutput": {
+    "primaryProjectilesPerShot": 1,
+    "primaryTrajectory": "straight",
+    "primaryFireIntervalSec": 0.12,
+    "secondaryProjectilesPerShot": 3,
+    "secondaryTrajectory": "spread",
+    "secondaryFireIntervalSec": 0.12,
+    "secondarySpreadAnglesRad": [
+      -0.22,
+      0,
+      0.22
+    ],
+    "weaponsDiffer": true,
+    "primarySpeed": 760,
+    "secondarySpeed": 760,
+    "sameSpeed": true,
+    "primaryDescriptorCount": 1,
+    "secondaryDescriptorCount": 3,
+    "descriptorsFollowWeapon": true
+  },
+  "logRequired": true,
+  "logPath": "evidence/logs/numbers-weapons-differ.jsonl",
+  "recordingRequired": false,
+  "recordingPath": null
+}

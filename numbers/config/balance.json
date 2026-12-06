@@ -1,0 +1,55 @@
+{
+  "score": {
+    "destroyMultiplier": 25
+  },
+  "waves": {
+    "firstWave": 1,
+    "victoryWave": 10,
+    "requiredPlayableMin": 1,
+    "requiredPlayableMax": 10,
+    "firstWaveSpawnCount": 7,
+    "spawnCountBase": 5,
+    "spawnCountPerWave": 2,
+    "optionalWavesBeyondVictory": false
+  },
+  "incomingTarget": {
+    "hpBase": 2,
+    "hpWaveDivisor": 3
+  },
+  "shield": {
+    "initial": 5,
+    "max": 5,
+    "recoverOnWaveAdvance": 1,
+    "lossPerValidHit": 1,
+    "defeatAt": 0,
+    "victoryMinimum": 1
+  },
+  "invincibility": {
+    "durationMs": 800
+  },
+  "run": {
+    "initialScore": 0,
+    "initialWave": 1
+  },
+  "weapons": {
+    "primary": {
+      "damagePerProjectile": 1,
+      "projectileCount": 1,
+      "trajectory": "linear",
+      "fireIntervalMs": 120,
+      "nominalFireIntervalMs": 120,
+      "fireIntervalToleranceMs": 20
+    },
+    "secondary": {
+      "damagePerProjectile": 1,
+      "projectileCount": 3,
+      "trajectory": "spread",
+      "fireIntervalMs": 280,
+      "spreadAngleDegrees": 30
+    }
+  },
+  "simulation": {
+    "waveMin": 1,
+    "waveMax": 10
+  }
+}

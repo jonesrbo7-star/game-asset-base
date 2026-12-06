@@ -1,0 +1,268 @@
+{
+  "module": "numbers",
+  "specSource": {
+    "repo": "jonesrbo7-star/game-asset-base",
+    "pr": 2,
+    "commit": "c46e04299fd3e7a94dccaaffc4dea9e752568894",
+    "path": "specs/spec.md"
+  },
+  "cases": [
+    {
+      "caseId": "numbers-initial-state",
+      "title": "开始会话的分数、波次与护盾",
+      "specSections": ["2.7.1"],
+      "specRows": [11],
+      "coreFunctions": ["C16"],
+      "input": {},
+      "expectedOutput": {
+        "score": 0,
+        "wave": 1,
+        "shield": 5,
+        "fireCooldownRemainingSec": 0,
+        "invulnerableRemainingSec": 0,
+        "timeFrozen": false
+      },
+      "logRequired": true,
+      "logPath": "evidence/logs/numbers-initial-state.jsonl",
+      "recordingRequired": false,
+      "recordingPath": null
+    },
+    {
+      "caseId": "numbers-spawn-count-waves-1-to-10",
+      "title": "第 1 到第 10 波应生成数量",
+      "specSections": ["2.7.1", "2.7.2"],
+      "specRows": [11],
+      "coreFunctions": ["C13"],
+      "input": { "waves": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+      "expectedOutput": { "spawnCount": [7, 9, 11, 13, 15, 17, 19, 21, 23, 25] },
+      "logRequired": true,
+      "logPath": "evidence/logs/numbers-spawn-count-waves-1-to-10.jsonl",
+      "recordingRequired": false,
+      "recordingPath": null
+    },
+    {
+      "caseId": "numbers-target-hp-waves-1-to-10",
+      "title": "第 1 到第 10 波来袭目标生命值",
+      "specSections": ["2.7.1"],
+      "specRows": [11],
+      "coreFunctions": ["C13"],
+      "input": { "waves": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+      "expectedOutput": { "targetHp": [2, 2, 3, 3, 3, 4, 4, 4, 5, 5] },
+      "logRequired": true,
+      "logPath": "evidence/logs/numbers-target-hp-waves-1-to-10.jsonl",
+      "recordingRequired": false,
+      "recordingPath": null
+    },
+    {
+      "caseId": "numbers-score-delta-waves-1-to-10",
+      "title": "第 1 到第 10 波击毁加分",
+      "specSections": ["2.7.1"],
+      "specRows": [13],
+      "coreFunctions": ["C10"],
+      "input": { "waves": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+      "expectedOutput": { "scoreDeltaOnDestroy": [25, 50, 75, 100, 125, 150, 175, 200, 225, 250] },
+      "logRequired": true,
+      "logPath": "evidence/logs/numbers-score-delta-waves-1-to-10.jsonl",
+      "recordingRequired": false,
+      "recordingPath": null
+    },
+    {
+      "caseId": "numbers-shield-on-wave-enter",
+      "title": "进波回盾，以及波次 10 或护盾 0 时拒绝进波",
+      "specSections": ["2.7.1", "2.7.3"],
+      "specRows": [11],
+      "coreFunctions": [],
+      "input": {
+        "nextShield": [1, 4, 5],
+        "enter": { "wave": 1, "shield": 4 },
+        "rejectWave10": { "wave": 10, "shield": 5 },
+        "rejectShield0": { "wave": 1, "shield": 0 }
+      },
+      "expectedOutput": {
+        "nextShieldOnWaveEnter": { "1": 2, "4": 5, "5": 5 },
+        "applyWaveEnter": { "wave": 2, "shield": 5 },
+        "wave10Throws": true,
+        "wave10Session": {
+          "score": 0,
+          "wave": 10,
+          "shield": 5,
+          "shieldMax": 5,
+          "fireCooldownRemainingSec": 0,
+          "invulnerableRemainingSec": 0,
+          "timeFrozen": false
+        },
+        "wave10Unchanged": true,
+        "shield0Throws": true,
+        "shield0Session": {
+          "score": 0,
+          "wave": 1,
+          "shield": 0,
+          "shieldMax": 5,
+          "fireCooldownRemainingSec": 0,
+          "invulnerableRemainingSec": 0,
+          "timeFrozen": false
+        },
+        "shield0Unchanged": true
+      },
+      "logRequired": true,
+      "logPath": "evidence/logs/numbers-shield-on-wave-enter.jsonl",
+      "recordingRequired": false,
+      "recordingPath": null
+    },
+    {
+      "caseId": "numbers-primary-interval",
+      "title": "主炮间隔为 0.12 秒，提交后须等满冷却",
+      "specSections": ["2.7.4"],
+      "specRows": [12],
+      "coreFunctions": ["C7"],
+      "input": { "tickSec": 0.12 },
+      "expectedOutput": {
+        "fireIntervalSec": 0.12,
+        "committed": true,
+        "cooldownAfterCommit": 0.12,
+        "canFireImmediatelyAfterCommit": false,
+        "canFireAfterTick012": true
+      },
+      "logRequired": true,
+      "logPath": "evidence/logs/numbers-primary-interval.jsonl",
+      "recordingRequired": false,
+      "recordingPath": null
+    },
+    {
+      "caseId": "numbers-fire-gate-ignores-tolerance",
+      "title": "测量容差不得把 0.10 秒当成可以开火",
+      "specSections": ["2.7.4"],
+      "specRows": [12],
+      "coreFunctions": [],
+      "input": { "tickSec": 0.1 },
+      "expectedOutput": { "canFireAfterTick010": false },
+      "logRequired": true,
+      "logPath": "evidence/logs/numbers-fire-gate-ignores-tolerance.jsonl",
+      "recordingRequired": false,
+      "recordingPath": null
+    },
+    {
+      "caseId": "numbers-invulnerability",
+      "title": "受击扣 1 点护盾并进入 0.8 秒无敌，无敌中不再扣盾",
+      "specSections": ["2.7.3"],
+      "specRows": [9],
+      "coreFunctions": ["C11"],
+      "input": {},
+      "expectedOutput": {
+        "firstApplied": true,
+        "shieldAfterFirst": 4,
+        "invulnerableAfterFirst": 0.8,
+        "secondApplied": false,
+        "shieldAfterSecond": 4,
+        "invulnerableAfterSecond": 0.8
+      },
+      "logRequired": true,
+      "logPath": "evidence/logs/numbers-invulnerability.jsonl",
+      "recordingRequired": false,
+      "recordingPath": null
+    },
+    {
+      "caseId": "numbers-victory-predicate",
+      "title": "仅第 10 波全部击毁且护盾至少为 1 时胜利",
+      "specSections": ["2.7.3"],
+      "specRows": [11],
+      "coreFunctions": ["C14"],
+      "input": {
+        "fullShield1": { "wave": 10, "shield": 1, "spawnedThisWave": 25, "destroyed": 25 },
+        "fullShield5": { "wave": 10, "shield": 5, "spawnedThisWave": 25, "destroyed": 25 },
+        "missingOne": { "wave": 10, "shield": 5, "spawnedThisWave": 25, "destroyed": 24 },
+        "noShield": { "wave": 10, "shield": 0, "spawnedThisWave": 25, "destroyed": 25 },
+        "otherWave": { "wave": 9, "shield": 5, "spawnedThisWave": 23, "destroyed": 23 }
+      },
+      "expectedOutput": {
+        "allDestroyedShield1": true,
+        "allDestroyedShield5": true,
+        "oneNotDestroyed": false,
+        "shield0": false,
+        "waveNot10": false
+      },
+      "logRequired": true,
+      "logPath": "evidence/logs/numbers-victory-predicate.jsonl",
+      "recordingRequired": false,
+      "recordingPath": null
+    },
+    {
+      "caseId": "numbers-defeat-predicate",
+      "title": "护盾为 0 才是失败",
+      "specSections": ["2.7.3"],
+      "specRows": [11],
+      "coreFunctions": ["C15"],
+      "input": { "shield0": 0, "shield1": 1 },
+      "expectedOutput": { "shield0": true, "shield1": false },
+      "logRequired": true,
+      "logPath": "evidence/logs/numbers-defeat-predicate.jsonl",
+      "recordingRequired": false,
+      "recordingPath": null
+    },
+    {
+      "caseId": "numbers-restart",
+      "title": "重置后回到分数 0、波次 1、护盾 5",
+      "specSections": ["2.7.1"],
+      "specRows": [11],
+      "coreFunctions": ["C16"],
+      "input": { "score": 80, "wave": 4, "shield": 3 },
+      "expectedOutput": {
+        "score": 0,
+        "wave": 1,
+        "shield": 5,
+        "fireCooldownRemainingSec": 0,
+        "invulnerableRemainingSec": 0,
+        "timeFrozen": false
+      },
+      "logRequired": true,
+      "logPath": "evidence/logs/numbers-restart.jsonl",
+      "recordingRequired": false,
+      "recordingPath": null
+    },
+    {
+      "caseId": "numbers-weapons-differ",
+      "title": "主炮单发直线，副武器三发散射，弹速相同",
+      "specSections": ["2.7.4"],
+      "specRows": [12],
+      "coreFunctions": ["C7", "C8"],
+      "input": { "origin": { "x": 12, "y": 34 }, "aimAngleRad": 0.4 },
+      "expectedOutput": {
+        "primaryProjectilesPerShot": 1,
+        "primaryTrajectory": "straight",
+        "primaryFireIntervalSec": 0.12,
+        "secondaryProjectilesPerShot": 3,
+        "secondaryTrajectory": "spread",
+        "secondaryFireIntervalSec": 0.12,
+        "secondarySpreadAnglesRad": [-0.22, 0, 0.22],
+        "weaponsDiffer": true,
+        "primarySpeed": 760,
+        "secondarySpeed": 760,
+        "sameSpeed": true,
+        "primaryDescriptorCount": 1,
+        "secondaryDescriptorCount": 3,
+        "descriptorsFollowWeapon": true
+      },
+      "logRequired": true,
+      "logPath": "evidence/logs/numbers-weapons-differ.jsonl",
+      "recordingRequired": false,
+      "recordingPath": null
+    },
+    {
+      "caseId": "numbers-frozen-timers",
+      "title": "时间冻结后开火冷却和无敌剩余都不减少",
+      "specSections": ["2.11"],
+      "specRows": [19],
+      "coreFunctions": [],
+      "input": { "dtSec": 1 },
+      "expectedOutput": {
+        "fireCooldownRemainingSec": 0.12,
+        "invulnerableRemainingSec": 0.8,
+        "unchanged": true
+      },
+      "logRequired": true,
+      "logPath": "evidence/logs/numbers-frozen-timers.jsonl",
+      "recordingRequired": false,
+      "recordingPath": null
+    }
+  ]
+}
