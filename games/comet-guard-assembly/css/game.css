@@ -173,3 +173,18 @@ input[type="range"] { width: 120px; accent-color: #e08a45; }
   color: rgba(246, 239, 228, 0.78);
   overflow-wrap: anywhere;
 }
+
+#perception {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+}
+
+#perception-status {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: rgba(246, 239, 228, 0.78);
+}
