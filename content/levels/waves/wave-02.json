@@ -1,0 +1,53 @@
+{
+  "id": "wave-02",
+  "number": 2,
+  "title": "左翼上下",
+  "final": false,
+  "camera": "fixed",
+  "enemyType": "lava-comet",
+  "enemyRule": "specs/spec.md#2.7.5",
+  "documents": {
+    "data": "waves/wave-02.json",
+    "layoutAndPacing": "waves/wave-02.md",
+    "layoutSvg": "waves/wave-02.svg",
+    "layoutHeading": "布局图",
+    "pacingHeading": "节奏注释"
+  },
+  "challenge": {
+    "summary": "仍然只有左侧，但在高空和贴地之间交替，迫使玩家离开中层。",
+    "playerTask": "跟着入口改高度，不要停在左中。",
+    "stationExposure": "空间站左上和左下交替暴露，右侧没有入口。",
+    "sidePattern": "left-only",
+    "activeGates": [
+      "gate-left-high",
+      "gate-left-low"
+    ],
+    "acceptanceScene": false
+  },
+  "pacing": {
+    "playback": "announce-once-then-cycle-until-quota",
+    "beats": [
+      {
+        "id": "w2-announce",
+        "kind": "announce",
+        "note": "宣告第 2 波。这一拍不生成。"
+      },
+      {
+        "id": "w2-spawn",
+        "kind": "spawn",
+        "cadence": "alternating",
+        "emits": "one",
+        "gates": [
+          "gate-left-high",
+          "gate-left-low"
+        ],
+        "note": "高空与贴地轮流，同一时刻只有一条走廊有新入口。循环到配额用尽。"
+      },
+      {
+        "id": "w2-resolve",
+        "kind": "resolve",
+        "note": "配额完成且场上目标都已击毁或离开可碰撞状态后，进入下一波。"
+      }
+    ]
+  }
+}

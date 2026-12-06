@@ -1,0 +1,53 @@
+{
+  "id": "wave-04",
+  "number": 4,
+  "title": "中层对进",
+  "final": false,
+  "camera": "fixed",
+  "enemyType": "lava-comet",
+  "enemyRule": "specs/spec.md#2.7.5",
+  "documents": {
+    "data": "waves/wave-04.json",
+    "layoutAndPacing": "waves/wave-04.md",
+    "layoutSvg": "waves/wave-04.svg",
+    "layoutHeading": "布局图",
+    "pacingHeading": "节奏注释"
+  },
+  "challenge": {
+    "summary": "左右中层成对进入，不再给换边空窗。",
+    "playerTask": "留在空间站附近兼顾两侧，不要追到某一侧的门外。",
+    "stationExposure": "左右中层同时对着空间站。",
+    "sidePattern": "both",
+    "activeGates": [
+      "gate-left-mid",
+      "gate-right-mid"
+    ],
+    "acceptanceScene": false
+  },
+  "pacing": {
+    "playback": "announce-once-then-cycle-until-quota",
+    "beats": [
+      {
+        "id": "w4-announce",
+        "kind": "announce",
+        "note": "宣告第 4 波。这一拍不生成。"
+      },
+      {
+        "id": "w4-pair",
+        "kind": "spawn",
+        "cadence": "paired",
+        "emits": "one-per-gate-together",
+        "gates": [
+          "gate-left-mid",
+          "gate-right-mid"
+        ],
+        "note": "左右中门同时各进一架，中间不留换边空窗。循环到配额用尽。"
+      },
+      {
+        "id": "w4-resolve",
+        "kind": "resolve",
+        "note": "配额完成且场上目标都已击毁或离开可碰撞状态后，进入下一波。"
+      }
+    ]
+  }
+}
