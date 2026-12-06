@@ -4,7 +4,7 @@
 
 OpenGame 模板索引 v1 见 [`opengame-v1.json`](opengame-v1.json)。那份文件只统计 `web/catalog/hyperframes.json` 与 `web/catalog/metadata.json` 里的横版格斗（`beat-em-up`）和横版射击（`side-scrolling-shooter`）。这两份目录里没有符合的条目，所以 `templates` 仍为空。
 
-`templates/games/comet-guard` 的单独评估见 [`templates/comet-guard.json`](templates/comet-guard.json)。它不是 Hyperframes 目录里的一条记录。
+`templates/games` 的单独评估不计入上面的 0 条。Comet Guard 见 [`templates/comet-guard.json`](templates/comet-guard.json)。景阳冈见 [`templates/jingyang-ridge.json`](templates/jingyang-ridge.json)。两者都不是 Hyperframes 目录里的记录。
 
 ## OpenGame v1
 
@@ -59,7 +59,7 @@ metadata 与 hyperframes 的衔接：
 - 看起来像游戏、实际是宣传镜头：`hf-moment-M1124`（Superman 宣传，计分牌动画）、`hf-moment-M1145`（FIGMA KART 标题卡）。
 - 名字接近但不是景阳冈或射击模板：`hf-block-ridged-burn`（shader 名）、`hf-example-play-mode`（弹性动画，标签为空，描述是 Playful elastic animations）。
 
-同一 commit 的 `templates/games/` 里有可玩项目目录。`jingyang-ridge` 仍不在本索引里，也不从目录名推断品类、作者、引擎或许可证。`comet-guard` 已按该目录的 `game.json`、`index.html` 和图片单独建档，见下一节；它仍然不是 Hyperframes 的一条记录，也不计入 v1 的 `total`。
+同一 commit 的 `templates/games/` 有 378 个带 `game.json` 的目录。Hyperframes 的 `total` 仍是 0。`comet-guard` 与 `jingyang-ridge` 按各自目录建档，见下面两节，不计入 v1 的品类计数。
 
 ## Comet Guard（templates/games）
 
@@ -72,4 +72,44 @@ metadata 与 hyperframes 的衔接：
 - 玩法层：`rewrite`。固定镜头、空间站在画面中心、彗星从四周飞向中心。没有横版卷轴
 - 相对「高精度非像素 2D 横版射击」：画面是非像素 2D 射击，但是单屏俯视守点，对不上横版卷轴；玩法层和俯视表现都要换
 - 空字段：`author`、`license`、`sourceUrl` 在源文件里没有，索引里写 `""`。没有把仓库的 Apache-2.0 填进来
+
+## Jingyang Ridge（templates/games）
+
+- 索引：[`templates/jingyang-ridge.json`](templates/jingyang-ridge.json)
+- 源 commit：`629a925ad47fb3b35ca33a6b0de1b4fa9e032b4e`（`main` 仍停在这个 SHA）
+- 路径：`templates/games/jingyang-ridge`（4 个 git 条目：`game.json`、`index.html`、`cover.webp`）
+- 设计文件：`plan.md`、`assets.csv`、`verification.md` 都不存在。目录里也没有 README、LICENSE、`package.json`
+- 引擎：HTML5 Canvas 2D（`getContext('2d')`，同一页用 Web Audio 发声）
+- 源字段：`genre` 是 `casual`，`genreId` 是 `arcade`，`style` 是 `anime`。索引里的 `genre` 用 `casual`，不改写成 beat-em-up
+- 美术：程序绘制的水墨固定场景。玩家在画面下方、从背后画；老虎面向观众。`cover.webp` 是 1280×720 的绘制海报，画布循环没有把它画出来
+- 玩法层：`rewrite`。三条横道闪避，看扑、掀、剪的起手，在老虎回气时出拳。镜头不卷轴，也不是侧视行走
+- 相对「水墨格斗 / 横版格斗」：水墨近战是有的，但是固定镜头的三道 Boss 战，对不上横版卷轴格斗
+- 空字段：`author`、`license`、`sourceUrl` 写 `""`
+
+## templates/games 扫描
+
+- 同步时间（Asia/Shanghai，UTC+8）：2026-12-06T20:18:34+08:00
+- 源：同一 commit 的 `templates/games`，378 份 `game.json`。其中 27 个目录有 `index.html`。全库没有 `plan.md`、`assets.csv`、`verification.md`、README、LICENSE 或 `package.json`
+- 确认规则：目录名不够。`game.json` 的 genre、tags、view、style、描述要和可玩源码或设计文档对得上镜头与规则。只有文案、没有源码的，算接近项，不建品类索引
+- 明确的横版格斗：**0**
+- 明确的横版射击：**0**
+- Comet Guard 已索引，但是俯视守点，不是横版射击。景阳冈已索引，但是三道 Boss 战，不是横版格斗。这两条都不算进上面的 0
+
+接近项（不收入品类索引）：
+
+- `gunner-rooster-run`：中文写「横版射击」，英文写 side-scrolling stages，操作是移动、跳跃、开火。`genre` 是 shooter，但 `orientation` 是 portrait，目录里只有 `game.json` 和封面，没有可玩源码确认镜头
+- `chibi-3kingdoms`：英文写 side-scrolling brawls，但 `genre` 是 strategy，操作是点英雄放大招。没有可玩源码
+- `stickman-3kingdoms`：中文写「横版动作」，操作是方向和攻击。没有可玩源码
+- `duke-duck-quest`、`squirrel-brawl-2d`、`tiny-hero-quest`：文案是横版平台跳跃，带踩怪、扔箱子或挥剑。`genre` 都是 platformer，没有可玩源码。平台跳跃不是横版格斗
+- `battle-cats-clash`：中文写「横版推塔」，是车道推塔，不是格斗
+- `stickman-sniper-pro`、`target-range-shot`：中文带「横版」，实际是开镜或打靶，不是卷轴射击。没有可玩源码
+- `plane-fight-arcade`：中文写「竖版弹幕」。`pixel-air-strike` 是拖动驾驶的像素空战。竖版或未证实的空战不收
+- `periscope-depth`：有 `index.html`。Canvas 2D，镜头是潜望镜方位角加声呐图，不是横版卷轴
+- `harbor-skirmish`：有 `index.html`，内嵌 Three.js 透视相机，是第一人称 3D 射击
+- `starlight-bastion`：`remix.heroAi.view` 是 top-down，守晶核，不是横版
+- `lantern-hop`：源码有 `scroll`，屋顶横向卷动，但是像素跑酷，没有战斗
+- `skyline-courier`：侧向跑酷送货，没有射击或格斗
+- `ws-e4eb4c78-1943-46e2-8b66-e83458e1d2ca-sv`：文案是 60 秒 1v1 动物对打（A/D 移动、W 跳、J/K 攻击）。没有源码证明横版卷轴，按 1v1 对战排除
+- `crazy-crowd-brawl`：3D 竖屏小队乱斗，不是横版
+- `gold-miner`：美术描述是侧视矿井截面和侧视矿车，玩法是摆爪抓宝，不是卷轴战斗
 
