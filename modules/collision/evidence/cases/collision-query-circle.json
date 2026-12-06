@@ -1,0 +1,39 @@
+{
+  "caseId": "collision-query-circle",
+  "title": "两圆圆心距等于半径之和为真，大于半径之和为假",
+  "specSections": [
+    "2.5"
+  ],
+  "specRows": [
+    8
+  ],
+  "coreFunctions": [],
+  "input": {
+    "touchA": {
+      "shape": "circle",
+      "x": 0,
+      "y": 0,
+      "r": 10
+    },
+    "touchB": {
+      "shape": "circle",
+      "x": 30,
+      "y": 0,
+      "r": 20
+    },
+    "apartB": {
+      "shape": "circle",
+      "x": 31,
+      "y": 0,
+      "r": 20
+    }
+  },
+  "expectedOutput": {
+    "distanceEqualsSumOfRadii": true,
+    "distanceGreaterThanSumOfRadii": false
+  },
+  "logRequired": true,
+  "logPath": "evidence/logs/collision-query-circle.jsonl",
+  "recordingRequired": false,
+  "recordingPath": null
+}

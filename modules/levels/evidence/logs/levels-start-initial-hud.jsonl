@@ -1,0 +1,2 @@
+{"timestampMs":1,"module":"levels","event":"phase","input":{"action":"start"},"output":{"phase":"wave","weaponId":"primary"},"caseId":"levels-start-initial-hud"}
+{"timestampMs":2,"module":"levels","caseId":"levels-start-initial-hud","event":"assert","input":{"action":"createRun then start"},"output":{"phaseBeforeStart":"start","scoreBeforeStart":0,"waveBeforeStart":1,"shieldBeforeStart":5,"phaseAfterStart":"wave","scoreAfterStart":0,"waveAfterStart":1,"shieldAfterStart":5}}

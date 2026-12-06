@@ -1,0 +1,59 @@
+{
+  "titleScreen": {
+    "eyebrow": "横版守点",
+    "title": "彗星守卫",
+    "heading": "守住最后的光",
+    "body": "在横版星轨上拦截熔岩彗星，保护轨道空间站，从第 1 波打到第 10 波。",
+    "primaryLabel": "开始",
+    "primaryAction": "start"
+  },
+  "paused": {
+    "title": "暂停",
+    "body": "暂停期间不结算新的伤害、不推进波次、不改分数。射击冷却、生成计时和其余游戏内计时都冻结。来袭目标的位置与生命保持暂停前的快照。音乐和音效由音频系统在收到暂停通知后停止。",
+    "primaryLabel": "继续",
+    "primaryAction": "resume",
+    "secondaryLabel": "重新开始",
+    "secondaryAction": "restart"
+  },
+  "unfocused": {
+    "title": "已离开",
+    "body": "窗口失去焦点，进度和计时已冻结。回到游戏后选择继续。获得焦点本身不会继续。",
+    "primaryLabel": "继续",
+    "primaryAction": "resume",
+    "secondaryLabel": "重新开始",
+    "secondaryAction": "restart"
+  },
+  "victory": {
+    "title": "轨道守住了",
+    "body": "第 10 波的来袭目标已经全部清除，护盾仍在。",
+    "primaryLabel": "重新开始",
+    "primaryAction": "restart"
+  },
+  "defeat": {
+    "title": "轨道静默了",
+    "body": "护盾已归零。",
+    "primaryLabel": "重新开始",
+    "primaryAction": "restart",
+    "resultFields": [
+      "wave",
+      "external-score-label"
+    ]
+  },
+  "controls": {
+    "pause": [
+      "P",
+      "Esc",
+      "暂停控件"
+    ],
+    "resume": [
+      "继续控件"
+    ],
+    "start": [
+      "开始控件"
+    ],
+    "restart": [
+      "重新开始控件"
+    ]
+  },
+  "focusRule": "获得焦点不会继续，必须再调用继续。"
+}

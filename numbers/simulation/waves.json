@@ -1,0 +1,398 @@
+{
+  "configPath": "numbers/config/balance.json",
+  "hitModel": "each shot applies all of its projectiles to one target; damage past 0 does not spill to the next target",
+  "shieldBudget": {
+    "hitsToFailFromInitial": 5,
+    "hitsToFailFromMax": 5,
+    "initialShield": 5,
+    "invincibilityDurationMs": 800,
+    "minimumTimeToDefeatFromInitialShieldMs": 3200,
+    "minimumTimeToDefeatFromMaxShieldMs": 3200,
+    "recoveryByShield": [
+      {
+        "hitsToFail": 1,
+        "hitsToFailAfterAdvance": 2,
+        "shieldAfterAdvance": 2,
+        "shieldBefore": 1
+      },
+      {
+        "hitsToFail": 2,
+        "hitsToFailAfterAdvance": 3,
+        "shieldAfterAdvance": 3,
+        "shieldBefore": 2
+      },
+      {
+        "hitsToFail": 3,
+        "hitsToFailAfterAdvance": 4,
+        "shieldAfterAdvance": 4,
+        "shieldBefore": 3
+      },
+      {
+        "hitsToFail": 4,
+        "hitsToFailAfterAdvance": 5,
+        "shieldAfterAdvance": 5,
+        "shieldBefore": 4
+      },
+      {
+        "hitsToFail": 5,
+        "hitsToFailAfterAdvance": 5,
+        "shieldAfterAdvance": 5,
+        "shieldBefore": 5
+      }
+    ],
+    "shieldMax": 5
+  },
+  "timeFormula": "(shotsToClearWave - 1) * fireIntervalMs, first shot at t = 0",
+  "waves": [
+    {
+      "cumulativeScoreIfAllDestroyed": 175,
+      "hitsToClearTarget": 2,
+      "hitsToClearWave": 14,
+      "hitsToFail": 5,
+      "hpPerTarget": 2,
+      "primary": {
+        "damagePerProjectile": 1,
+        "fireIntervalMs": 120,
+        "projectileCount": 1,
+        "shotDamage": 1,
+        "shotsToClearTarget": 2,
+        "shotsToClearWave": 14,
+        "timeToClearTargetMs": 120,
+        "timeToClearWaveMs": 1560,
+        "trajectory": "linear"
+      },
+      "scoreIfAllDestroyed": 175,
+      "secondary": {
+        "damagePerProjectile": 1,
+        "fireIntervalMs": 280,
+        "projectileCount": 3,
+        "shotDamage": 3,
+        "shotsToClearTarget": 1,
+        "shotsToClearWave": 7,
+        "timeToClearTargetMs": 0,
+        "timeToClearWaveMs": 1680,
+        "trajectory": "spread"
+      },
+      "shieldAfterClearUntouched": 5,
+      "shieldBudget": 5,
+      "spawnCount": 7,
+      "totalHpPool": 14,
+      "wave": 1
+    },
+    {
+      "cumulativeScoreIfAllDestroyed": 625,
+      "hitsToClearTarget": 2,
+      "hitsToClearWave": 18,
+      "hitsToFail": 5,
+      "hpPerTarget": 2,
+      "primary": {
+        "damagePerProjectile": 1,
+        "fireIntervalMs": 120,
+        "projectileCount": 1,
+        "shotDamage": 1,
+        "shotsToClearTarget": 2,
+        "shotsToClearWave": 18,
+        "timeToClearTargetMs": 120,
+        "timeToClearWaveMs": 2040,
+        "trajectory": "linear"
+      },
+      "scoreIfAllDestroyed": 450,
+      "secondary": {
+        "damagePerProjectile": 1,
+        "fireIntervalMs": 280,
+        "projectileCount": 3,
+        "shotDamage": 3,
+        "shotsToClearTarget": 1,
+        "shotsToClearWave": 9,
+        "timeToClearTargetMs": 0,
+        "timeToClearWaveMs": 2240,
+        "trajectory": "spread"
+      },
+      "shieldAfterClearUntouched": 5,
+      "shieldBudget": 5,
+      "spawnCount": 9,
+      "totalHpPool": 18,
+      "wave": 2
+    },
+    {
+      "cumulativeScoreIfAllDestroyed": 1450,
+      "hitsToClearTarget": 3,
+      "hitsToClearWave": 33,
+      "hitsToFail": 5,
+      "hpPerTarget": 3,
+      "primary": {
+        "damagePerProjectile": 1,
+        "fireIntervalMs": 120,
+        "projectileCount": 1,
+        "shotDamage": 1,
+        "shotsToClearTarget": 3,
+        "shotsToClearWave": 33,
+        "timeToClearTargetMs": 240,
+        "timeToClearWaveMs": 3840,
+        "trajectory": "linear"
+      },
+      "scoreIfAllDestroyed": 825,
+      "secondary": {
+        "damagePerProjectile": 1,
+        "fireIntervalMs": 280,
+        "projectileCount": 3,
+        "shotDamage": 3,
+        "shotsToClearTarget": 1,
+        "shotsToClearWave": 11,
+        "timeToClearTargetMs": 0,
+        "timeToClearWaveMs": 2800,
+        "trajectory": "spread"
+      },
+      "shieldAfterClearUntouched": 5,
+      "shieldBudget": 5,
+      "spawnCount": 11,
+      "totalHpPool": 33,
+      "wave": 3
+    },
+    {
+      "cumulativeScoreIfAllDestroyed": 2750,
+      "hitsToClearTarget": 3,
+      "hitsToClearWave": 39,
+      "hitsToFail": 5,
+      "hpPerTarget": 3,
+      "primary": {
+        "damagePerProjectile": 1,
+        "fireIntervalMs": 120,
+        "projectileCount": 1,
+        "shotDamage": 1,
+        "shotsToClearTarget": 3,
+        "shotsToClearWave": 39,
+        "timeToClearTargetMs": 240,
+        "timeToClearWaveMs": 4560,
+        "trajectory": "linear"
+      },
+      "scoreIfAllDestroyed": 1300,
+      "secondary": {
+        "damagePerProjectile": 1,
+        "fireIntervalMs": 280,
+        "projectileCount": 3,
+        "shotDamage": 3,
+        "shotsToClearTarget": 1,
+        "shotsToClearWave": 13,
+        "timeToClearTargetMs": 0,
+        "timeToClearWaveMs": 3360,
+        "trajectory": "spread"
+      },
+      "shieldAfterClearUntouched": 5,
+      "shieldBudget": 5,
+      "spawnCount": 13,
+      "totalHpPool": 39,
+      "wave": 4
+    },
+    {
+      "cumulativeScoreIfAllDestroyed": 4625,
+      "hitsToClearTarget": 3,
+      "hitsToClearWave": 45,
+      "hitsToFail": 5,
+      "hpPerTarget": 3,
+      "primary": {
+        "damagePerProjectile": 1,
+        "fireIntervalMs": 120,
+        "projectileCount": 1,
+        "shotDamage": 1,
+        "shotsToClearTarget": 3,
+        "shotsToClearWave": 45,
+        "timeToClearTargetMs": 240,
+        "timeToClearWaveMs": 5280,
+        "trajectory": "linear"
+      },
+      "scoreIfAllDestroyed": 1875,
+      "secondary": {
+        "damagePerProjectile": 1,
+        "fireIntervalMs": 280,
+        "projectileCount": 3,
+        "shotDamage": 3,
+        "shotsToClearTarget": 1,
+        "shotsToClearWave": 15,
+        "timeToClearTargetMs": 0,
+        "timeToClearWaveMs": 3920,
+        "trajectory": "spread"
+      },
+      "shieldAfterClearUntouched": 5,
+      "shieldBudget": 5,
+      "spawnCount": 15,
+      "totalHpPool": 45,
+      "wave": 5
+    },
+    {
+      "cumulativeScoreIfAllDestroyed": 7175,
+      "hitsToClearTarget": 4,
+      "hitsToClearWave": 68,
+      "hitsToFail": 5,
+      "hpPerTarget": 4,
+      "primary": {
+        "damagePerProjectile": 1,
+        "fireIntervalMs": 120,
+        "projectileCount": 1,
+        "shotDamage": 1,
+        "shotsToClearTarget": 4,
+        "shotsToClearWave": 68,
+        "timeToClearTargetMs": 360,
+        "timeToClearWaveMs": 8040,
+        "trajectory": "linear"
+      },
+      "scoreIfAllDestroyed": 2550,
+      "secondary": {
+        "damagePerProjectile": 1,
+        "fireIntervalMs": 280,
+        "projectileCount": 3,
+        "shotDamage": 3,
+        "shotsToClearTarget": 2,
+        "shotsToClearWave": 34,
+        "timeToClearTargetMs": 280,
+        "timeToClearWaveMs": 9240,
+        "trajectory": "spread"
+      },
+      "shieldAfterClearUntouched": 5,
+      "shieldBudget": 5,
+      "spawnCount": 17,
+      "totalHpPool": 68,
+      "wave": 6
+    },
+    {
+      "cumulativeScoreIfAllDestroyed": 10500,
+      "hitsToClearTarget": 4,
+      "hitsToClearWave": 76,
+      "hitsToFail": 5,
+      "hpPerTarget": 4,
+      "primary": {
+        "damagePerProjectile": 1,
+        "fireIntervalMs": 120,
+        "projectileCount": 1,
+        "shotDamage": 1,
+        "shotsToClearTarget": 4,
+        "shotsToClearWave": 76,
+        "timeToClearTargetMs": 360,
+        "timeToClearWaveMs": 9000,
+        "trajectory": "linear"
+      },
+      "scoreIfAllDestroyed": 3325,
+      "secondary": {
+        "damagePerProjectile": 1,
+        "fireIntervalMs": 280,
+        "projectileCount": 3,
+        "shotDamage": 3,
+        "shotsToClearTarget": 2,
+        "shotsToClearWave": 38,
+        "timeToClearTargetMs": 280,
+        "timeToClearWaveMs": 10360,
+        "trajectory": "spread"
+      },
+      "shieldAfterClearUntouched": 5,
+      "shieldBudget": 5,
+      "spawnCount": 19,
+      "totalHpPool": 76,
+      "wave": 7
+    },
+    {
+      "cumulativeScoreIfAllDestroyed": 14700,
+      "hitsToClearTarget": 4,
+      "hitsToClearWave": 84,
+      "hitsToFail": 5,
+      "hpPerTarget": 4,
+      "primary": {
+        "damagePerProjectile": 1,
+        "fireIntervalMs": 120,
+        "projectileCount": 1,
+        "shotDamage": 1,
+        "shotsToClearTarget": 4,
+        "shotsToClearWave": 84,
+        "timeToClearTargetMs": 360,
+        "timeToClearWaveMs": 9960,
+        "trajectory": "linear"
+      },
+      "scoreIfAllDestroyed": 4200,
+      "secondary": {
+        "damagePerProjectile": 1,
+        "fireIntervalMs": 280,
+        "projectileCount": 3,
+        "shotDamage": 3,
+        "shotsToClearTarget": 2,
+        "shotsToClearWave": 42,
+        "timeToClearTargetMs": 280,
+        "timeToClearWaveMs": 11480,
+        "trajectory": "spread"
+      },
+      "shieldAfterClearUntouched": 5,
+      "shieldBudget": 5,
+      "spawnCount": 21,
+      "totalHpPool": 84,
+      "wave": 8
+    },
+    {
+      "cumulativeScoreIfAllDestroyed": 19875,
+      "hitsToClearTarget": 5,
+      "hitsToClearWave": 115,
+      "hitsToFail": 5,
+      "hpPerTarget": 5,
+      "primary": {
+        "damagePerProjectile": 1,
+        "fireIntervalMs": 120,
+        "projectileCount": 1,
+        "shotDamage": 1,
+        "shotsToClearTarget": 5,
+        "shotsToClearWave": 115,
+        "timeToClearTargetMs": 480,
+        "timeToClearWaveMs": 13680,
+        "trajectory": "linear"
+      },
+      "scoreIfAllDestroyed": 5175,
+      "secondary": {
+        "damagePerProjectile": 1,
+        "fireIntervalMs": 280,
+        "projectileCount": 3,
+        "shotDamage": 3,
+        "shotsToClearTarget": 2,
+        "shotsToClearWave": 46,
+        "timeToClearTargetMs": 280,
+        "timeToClearWaveMs": 12600,
+        "trajectory": "spread"
+      },
+      "shieldAfterClearUntouched": 5,
+      "shieldBudget": 5,
+      "spawnCount": 23,
+      "totalHpPool": 115,
+      "wave": 9
+    },
+    {
+      "cumulativeScoreIfAllDestroyed": 26125,
+      "hitsToClearTarget": 5,
+      "hitsToClearWave": 125,
+      "hitsToFail": 5,
+      "hpPerTarget": 5,
+      "primary": {
+        "damagePerProjectile": 1,
+        "fireIntervalMs": 120,
+        "projectileCount": 1,
+        "shotDamage": 1,
+        "shotsToClearTarget": 5,
+        "shotsToClearWave": 125,
+        "timeToClearTargetMs": 480,
+        "timeToClearWaveMs": 14880,
+        "trajectory": "linear"
+      },
+      "scoreIfAllDestroyed": 6250,
+      "secondary": {
+        "damagePerProjectile": 1,
+        "fireIntervalMs": 280,
+        "projectileCount": 3,
+        "shotDamage": 3,
+        "shotsToClearTarget": 2,
+        "shotsToClearWave": 50,
+        "timeToClearTargetMs": 280,
+        "timeToClearWaveMs": 13720,
+        "trajectory": "spread"
+      },
+      "shieldAfterClearUntouched": null,
+      "shieldBudget": 5,
+      "spawnCount": 25,
+      "totalHpPool": 125,
+      "wave": 10
+    }
+  ]
+}

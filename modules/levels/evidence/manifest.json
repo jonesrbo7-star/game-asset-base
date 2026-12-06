@@ -1,0 +1,333 @@
+{
+  "module": "levels",
+  "specSource": {
+    "repo": "jonesrbo7-star/game-asset-base",
+    "pr": 2,
+    "commit": "c46e04299fd3e7a94dccaaffc4dea9e752568894",
+    "path": "specs/spec.md"
+  },
+  "cases": [
+    {
+      "caseId": "levels-start-initial-hud",
+      "title": "开始前后 HUD 为 0、1、5，开始后进入 wave",
+      "specSections": [
+        "2.7.1",
+        "2.7.2"
+      ],
+      "specRows": [
+        10,
+        11
+      ],
+      "coreFunctions": [
+        "C2"
+      ],
+      "input": {
+        "action": "createRun then start"
+      },
+      "expectedOutput": {
+        "phaseBeforeStart": "start",
+        "scoreBeforeStart": 0,
+        "waveBeforeStart": 1,
+        "shieldBeforeStart": 5,
+        "phaseAfterStart": "wave",
+        "scoreAfterStart": 0,
+        "waveAfterStart": 1,
+        "shieldAfterStart": 5
+      },
+      "logRequired": true,
+      "logPath": "evidence/logs/levels-start-initial-hud.jsonl",
+      "recordingRequired": false,
+      "recordingPath": null
+    },
+    {
+      "caseId": "levels-spawn-count-and-hp",
+      "title": "第 1 波按数值模块的数量生成熔岩彗星，左右都有入口",
+      "specSections": [
+        "2.7.1",
+        "2.7.5"
+      ],
+      "specRows": [
+        11
+      ],
+      "coreFunctions": [
+        "C13"
+      ],
+      "input": {
+        "ticks": 7,
+        "dtSec": 0.8,
+        "extraTickDtSec": 0.8
+      },
+      "expectedOutput": {
+        "spawnedThisWave": 7,
+        "targetCount": 7,
+        "allLavaComet": true,
+        "allHp": 2,
+        "hasLeft": true,
+        "hasRight": true,
+        "spawnedAfterEighthTick": 7
+      },
+      "logRequired": true,
+      "logPath": "evidence/logs/levels-spawn-count-and-hp.jsonl",
+      "recordingRequired": false,
+      "recordingPath": null
+    },
+    {
+      "caseId": "levels-protected-object-hittable",
+      "title": "被保护对象可见、可碰撞，圆心在战场内",
+      "specSections": [
+        "2.4",
+        "2.7.5"
+      ],
+      "specRows": [
+        2
+      ],
+      "coreFunctions": [
+        "C12"
+      ],
+      "input": {
+        "width": 1280,
+        "height": 720
+      },
+      "expectedOutput": {
+        "id": "protected-object",
+        "visible": true,
+        "collidable": true,
+        "shape": "circle",
+        "radius": 36,
+        "centerInside": true
+      },
+      "logRequired": true,
+      "logPath": "evidence/logs/levels-protected-object-hittable.jsonl",
+      "recordingRequired": false,
+      "recordingPath": null
+    },
+    {
+      "caseId": "levels-weapon-switch",
+      "title": "默认主炮，切换到副武器再切回，冷却不清零",
+      "specSections": [
+        "2.7.4"
+      ],
+      "specRows": [
+        12
+      ],
+      "coreFunctions": [
+        "C8"
+      ],
+      "input": {
+        "cooldownBeforeSwitch": 0.05
+      },
+      "expectedOutput": {
+        "weaponBeforeSwitch": "primary",
+        "weaponAfterSwitch": "secondary",
+        "weaponsDiffer": true,
+        "weaponAfterSecondSwitch": "primary",
+        "cooldownBefore": 0.05,
+        "cooldownAfterSwitch": 0.05
+      },
+      "logRequired": true,
+      "logPath": "evidence/logs/levels-weapon-switch.jsonl",
+      "recordingRequired": false,
+      "recordingPath": null
+    },
+    {
+      "caseId": "levels-advance-shield",
+      "title": "第 1 波清完后进入第 2 波，护盾按数值模块恢复",
+      "specSections": [
+        "2.7.1"
+      ],
+      "specRows": [
+        11
+      ],
+      "coreFunctions": [
+        "C13"
+      ],
+      "input": {
+        "wave": 1,
+        "shield": 4,
+        "spawnedThisWave": 7,
+        "destroyedTargets": 7
+      },
+      "expectedOutput": {
+        "phase": "wave",
+        "wave": 2,
+        "shield": 5
+      },
+      "logRequired": true,
+      "logPath": "evidence/logs/levels-advance-shield.jsonl",
+      "recordingRequired": false,
+      "recordingPath": null
+    },
+    {
+      "caseId": "levels-victory-wave-10",
+      "title": "第 10 波全部击毁且护盾仍在时胜利，不进入第 11 波",
+      "specSections": [
+        "2.7.3"
+      ],
+      "specRows": [
+        11
+      ],
+      "coreFunctions": [
+        "C14"
+      ],
+      "input": {
+        "wave": 10,
+        "shield": 5,
+        "spawnedThisWave": 25,
+        "destroyedTargets": 25
+      },
+      "expectedOutput": {
+        "phase": "victory",
+        "wave": 10,
+        "shield": 5
+      },
+      "logRequired": true,
+      "logPath": "evidence/logs/levels-victory-wave-10.jsonl",
+      "recordingRequired": false,
+      "recordingPath": null
+    },
+    {
+      "caseId": "levels-defeat-shows-wave-score",
+      "title": "护盾归零后失败，仍能读到当时的波次和分数",
+      "specSections": [
+        "2.7.3"
+      ],
+      "specRows": [
+        11
+      ],
+      "coreFunctions": [
+        "C15"
+      ],
+      "input": {
+        "wave": 4,
+        "score": 100,
+        "shield": 0
+      },
+      "expectedOutput": {
+        "phase": "defeat",
+        "wave": 4,
+        "score": 100,
+        "waveMatchesBefore": true,
+        "scoreMatchesBefore": true
+      },
+      "logRequired": true,
+      "logPath": "evidence/logs/levels-defeat-shows-wave-score.jsonl",
+      "recordingRequired": false,
+      "recordingPath": null
+    },
+    {
+      "caseId": "levels-restart",
+      "title": "从胜利和失败重新开始都回到初始对局",
+      "specSections": [
+        "2.7.1"
+      ],
+      "specRows": [
+        10,
+        11
+      ],
+      "coreFunctions": [
+        "C16"
+      ],
+      "input": {
+        "from": [
+          "victory",
+          "defeat"
+        ]
+      },
+      "expectedOutput": {
+        "fromVictory": {
+          "phase": "wave",
+          "score": 0,
+          "wave": 1,
+          "shield": 5,
+          "weaponId": "primary",
+          "targetsLength": 0
+        },
+        "fromDefeat": {
+          "phase": "wave",
+          "score": 0,
+          "wave": 1,
+          "shield": 5,
+          "weaponId": "primary",
+          "targetsLength": 0
+        }
+      },
+      "logRequired": true,
+      "logPath": "evidence/logs/levels-restart.jsonl",
+      "recordingRequired": false,
+      "recordingPath": null
+    },
+    {
+      "caseId": "levels-pause-freezes",
+      "title": "暂停冻结进度和计时，继续后从冻结值恢复",
+      "specSections": [
+        "2.11"
+      ],
+      "specRows": [
+        19
+      ],
+      "coreFunctions": [
+        "C3",
+        "C4"
+      ],
+      "input": {
+        "score": 25,
+        "wave": 3,
+        "shield": 4,
+        "fireCooldownRemainingSec": 0.05,
+        "spawnCooldownSec": 0.3,
+        "target": {
+          "x": 10,
+          "y": 20,
+          "hp": 2
+        }
+      },
+      "expectedOutput": {
+        "pausedPhase": "paused",
+        "unchangedWhilePaused": true,
+        "tickThrew": true,
+        "phaseAfterResume": "wave",
+        "score": 25,
+        "wave": 3,
+        "shield": 4,
+        "fireCooldownAfterResume": 0.05,
+        "spawnCooldownAfterResume": 0.3,
+        "targetX": 10,
+        "targetY": 20,
+        "targetHp": 2
+      },
+      "logRequired": true,
+      "logPath": "evidence/logs/levels-pause-freezes.jsonl",
+      "recordingRequired": false,
+      "recordingPath": null
+    },
+    {
+      "caseId": "levels-wave10-exit-not-victory",
+      "title": "第 10 波有目标离场而未全部击毁时不得胜利",
+      "specSections": [
+        "2.7.3"
+      ],
+      "specRows": [
+        11
+      ],
+      "coreFunctions": [
+        "C14"
+      ],
+      "input": {
+        "wave": 10,
+        "shield": 4,
+        "spawnedThisWave": 25,
+        "exitedNotDestroyed": 1,
+        "destroyedTargets": 24
+      },
+      "expectedOutput": {
+        "phase": "wave",
+        "wave": 10,
+        "blockedVictory": true
+      },
+      "logRequired": true,
+      "logPath": "evidence/logs/levels-wave10-exit-not-victory.jsonl",
+      "recordingRequired": false,
+      "recordingPath": null
+    }
+  ]
+}

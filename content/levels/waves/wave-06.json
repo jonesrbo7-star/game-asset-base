@@ -1,0 +1,53 @@
+{
+  "id": "wave-06",
+  "number": 6,
+  "title": "贴地夹击",
+  "final": false,
+  "camera": "fixed",
+  "enemyType": "lava-comet",
+  "enemyRule": "specs/spec.md#2.7.5",
+  "documents": {
+    "data": "waves/wave-06.json",
+    "layoutAndPacing": "waves/wave-06.md",
+    "layoutSvg": "waves/wave-06.svg",
+    "layoutHeading": "布局图",
+    "pacingHeading": "节奏注释"
+  },
+  "challenge": {
+    "summary": "左右贴地走廊轮流，节奏比普通交替更密。",
+    "playerTask": "把拦截高度降到贴地走廊，停在高空会让底座一侧空出来。",
+    "stationExposure": "空间站与地面相接的左右两侧。",
+    "sidePattern": "both",
+    "activeGates": [
+      "gate-left-low",
+      "gate-right-low"
+    ],
+    "acceptanceScene": false
+  },
+  "pacing": {
+    "playback": "announce-once-then-cycle-until-quota",
+    "beats": [
+      {
+        "id": "w6-announce",
+        "kind": "announce",
+        "note": "宣告第 6 波。这一拍不生成。"
+      },
+      {
+        "id": "w6-packed",
+        "kind": "spawn",
+        "cadence": "packed",
+        "emits": "one",
+        "gates": [
+          "gate-left-low",
+          "gate-right-low"
+        ],
+        "note": "左右贴地门轮流，每次一架。门与门之间的空窗短于第 2 波的轮流。循环到配额用尽。"
+      },
+      {
+        "id": "w6-resolve",
+        "kind": "resolve",
+        "note": "配额完成且场上目标都已击毁或离开可碰撞状态后，进入下一波。"
+      }
+    ]
+  }
+}

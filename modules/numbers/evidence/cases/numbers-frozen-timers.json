@@ -1,0 +1,23 @@
+{
+  "caseId": "numbers-frozen-timers",
+  "title": "时间冻结后开火冷却和无敌剩余都不减少",
+  "specSections": [
+    "2.11"
+  ],
+  "specRows": [
+    19
+  ],
+  "coreFunctions": [],
+  "input": {
+    "dtSec": 1
+  },
+  "expectedOutput": {
+    "fireCooldownRemainingSec": 0.12,
+    "invulnerableRemainingSec": 0.8,
+    "unchanged": true
+  },
+  "logRequired": true,
+  "logPath": "evidence/logs/numbers-frozen-timers.jsonl",
+  "recordingRequired": false,
+  "recordingPath": null
+}

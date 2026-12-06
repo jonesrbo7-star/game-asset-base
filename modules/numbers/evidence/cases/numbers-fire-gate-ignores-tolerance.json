@@ -1,0 +1,21 @@
+{
+  "caseId": "numbers-fire-gate-ignores-tolerance",
+  "title": "测量容差不得把 0.10 秒当成可以开火",
+  "specSections": [
+    "2.7.4"
+  ],
+  "specRows": [
+    12
+  ],
+  "coreFunctions": [],
+  "input": {
+    "tickSec": 0.1
+  },
+  "expectedOutput": {
+    "canFireAfterTick010": false
+  },
+  "logRequired": true,
+  "logPath": "evidence/logs/numbers-fire-gate-ignores-tolerance.jsonl",
+  "recordingRequired": false,
+  "recordingPath": null
+}

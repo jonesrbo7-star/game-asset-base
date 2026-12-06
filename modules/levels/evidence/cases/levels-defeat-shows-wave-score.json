@@ -1,0 +1,29 @@
+{
+  "caseId": "levels-defeat-shows-wave-score",
+  "title": "护盾归零后失败，仍能读到当时的波次和分数",
+  "specSections": [
+    "2.7.3"
+  ],
+  "specRows": [
+    11
+  ],
+  "coreFunctions": [
+    "C15"
+  ],
+  "input": {
+    "wave": 4,
+    "score": 100,
+    "shield": 0
+  },
+  "expectedOutput": {
+    "phase": "defeat",
+    "wave": 4,
+    "score": 100,
+    "waveMatchesBefore": true,
+    "scoreMatchesBefore": true
+  },
+  "logRequired": true,
+  "logPath": "evidence/logs/levels-defeat-shows-wave-score.jsonl",
+  "recordingRequired": false,
+  "recordingPath": null
+}

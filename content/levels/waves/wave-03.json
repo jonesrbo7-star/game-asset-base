@@ -1,0 +1,67 @@
+{
+  "id": "wave-03",
+  "number": 3,
+  "title": "换边",
+  "final": false,
+  "camera": "fixed",
+  "enemyType": "lava-comet",
+  "enemyRule": "specs/spec.md#2.7.5",
+  "documents": {
+    "data": "waves/wave-03.json",
+    "layoutAndPacing": "waves/wave-03.md",
+    "layoutSvg": "waves/wave-03.svg",
+    "layoutHeading": "布局图",
+    "pacingHeading": "节奏注释"
+  },
+  "challenge": {
+    "summary": "先左中、后右中，中间有一次换边空窗。",
+    "playerTask": "利用空窗横穿到空间站另一侧，不要在右侧已经开始进入时还留在左边。",
+    "stationExposure": "前段暴露左侧，后段暴露右侧，同一拍只有一侧。",
+    "sidePattern": "both",
+    "activeGates": [
+      "gate-left-mid",
+      "gate-right-mid"
+    ],
+    "acceptanceScene": false
+  },
+  "pacing": {
+    "playback": "announce-once-then-cycle-until-quota",
+    "beats": [
+      {
+        "id": "w3-announce",
+        "kind": "announce",
+        "note": "宣告第 3 波。这一拍不生成。"
+      },
+      {
+        "id": "w3-left",
+        "kind": "spawn",
+        "cadence": "sparse",
+        "emits": "one",
+        "gates": [
+          "gate-left-mid"
+        ],
+        "note": "循环的前段只从左中放入一架。"
+      },
+      {
+        "id": "w3-lull",
+        "kind": "lull",
+        "note": "换边空窗。这一拍不生成，留给玩家横穿到空间站右侧。"
+      },
+      {
+        "id": "w3-right",
+        "kind": "spawn",
+        "cadence": "sparse",
+        "emits": "one",
+        "gates": [
+          "gate-right-mid"
+        ],
+        "note": "循环的后段只从右中放入一架。然后若配额未尽，再从左中开始下一圈。"
+      },
+      {
+        "id": "w3-resolve",
+        "kind": "resolve",
+        "note": "配额完成且场上目标都已击毁或离开可碰撞状态后，进入下一波。"
+      }
+    ]
+  }
+}

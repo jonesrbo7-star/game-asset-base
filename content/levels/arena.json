@@ -1,0 +1,135 @@
+{
+  "id": "kestrel-side-arena",
+  "name": "横版星轨",
+  "camera": {
+    "mode": "fixed",
+    "note": "整关同一取景。波次切换不移动镜头。"
+  },
+  "space": {
+    "xAxis": "right",
+    "yAxis": "down",
+    "origin": "top-left",
+    "note": "坐标是画布宽高的比例，不是像素，也不是伤害或速度。"
+  },
+  "documents": {
+    "data": "arena.json",
+    "layout": "diagrams/arena.md",
+    "layoutSvg": "diagrams/arena.svg",
+    "layoutHeading": "布局图"
+  },
+  "regions": {
+    "hud": {
+      "x": 0.04,
+      "y": 0.02,
+      "w": 0.92,
+      "h": 0.1,
+      "role": "hud-reserve",
+      "note": "留给分数、波次和护盾的显示。本包不绘制 HUD，也不写那些数值。"
+    },
+    "playfield": {
+      "x": 0.08,
+      "y": 0.16,
+      "w": 0.84,
+      "h": 0.6,
+      "role": "movement",
+      "note": "玩家可活动范围，宽于高。本包不实现位移。"
+    },
+    "ground": {
+      "x": 0,
+      "y": 0.8,
+      "w": 1,
+      "h": 0.2,
+      "role": "horizon",
+      "note": "水平参考地面。来袭目标从左右进入，而不是从地面里长出来。"
+    }
+  },
+  "anchors": {
+    "station": {
+      "id": "station",
+      "role": "protected",
+      "x": 0.5,
+      "y": 0.72,
+      "w": 0.14,
+      "h": 0.16,
+      "note": "被保护对象的中心。底边贴在地面线上，左右都能被来袭目标接近。碰撞不在本包。"
+    },
+    "playerStart": {
+      "id": "player-start",
+      "role": "player",
+      "x": 0.36,
+      "y": 0.56,
+      "note": "开始和重新开始时的角色锚点。暂停、失焦和进入下一波都不回到这里。"
+    }
+  },
+  "lanes": [
+    {
+      "id": "high",
+      "name": "高空",
+      "y": 0.28
+    },
+    {
+      "id": "mid",
+      "name": "中层",
+      "y": 0.48
+    },
+    {
+      "id": "low",
+      "name": "贴地",
+      "y": 0.68
+    }
+  ],
+  "gates": [
+    {
+      "id": "gate-left-high",
+      "side": "left",
+      "lane": "high",
+      "x": -0.04,
+      "y": 0.28,
+      "approach": "toward-station"
+    },
+    {
+      "id": "gate-left-mid",
+      "side": "left",
+      "lane": "mid",
+      "x": -0.04,
+      "y": 0.48,
+      "approach": "toward-station"
+    },
+    {
+      "id": "gate-left-low",
+      "side": "left",
+      "lane": "low",
+      "x": -0.04,
+      "y": 0.68,
+      "approach": "toward-station"
+    },
+    {
+      "id": "gate-right-high",
+      "side": "right",
+      "lane": "high",
+      "x": 1.04,
+      "y": 0.28,
+      "approach": "toward-station"
+    },
+    {
+      "id": "gate-right-mid",
+      "side": "right",
+      "lane": "mid",
+      "x": 1.04,
+      "y": 0.48,
+      "approach": "toward-station"
+    },
+    {
+      "id": "gate-right-low",
+      "side": "right",
+      "lane": "low",
+      "x": 1.04,
+      "y": 0.68,
+      "approach": "toward-station"
+    }
+  ],
+  "corridor": {
+    "intent": "toward-station",
+    "note": "每道门到空间站中心的直线只表示接近方向，不是物理轨迹，也不是敌人 AI。"
+  }
+}

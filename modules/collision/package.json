@@ -1,0 +1,9 @@
+{
+  "name": "@game-asset-base/collision",
+  "private": true,
+  "type": "module",
+  "description": "Hitboxes, swept collision, and side-scroller physics for assembling a Comet Guard side-scroller.",
+  "scripts": {
+    "test": "node --test test/hitbox.test.js test/sweep.test.js test/combat.test.js test/physics.test.js test/evidence.test.js"
+  }
+}

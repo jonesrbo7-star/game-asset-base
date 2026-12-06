@@ -1,0 +1,1 @@
+{"timestampMs":1,"module":"numbers","caseId":"numbers-spawn-count-waves-1-to-10","event":"assert","input":{"waves":[1,2,3,4,5,6,7,8,9,10]},"output":{"spawnCount":[7,9,11,13,15,17,19,21,23,25]}}

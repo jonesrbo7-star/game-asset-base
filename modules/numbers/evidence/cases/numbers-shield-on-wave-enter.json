@@ -1,0 +1,68 @@
+{
+  "caseId": "numbers-shield-on-wave-enter",
+  "title": "进波回盾，以及波次 10 或护盾 0 时拒绝进波",
+  "specSections": [
+    "2.7.1",
+    "2.7.3"
+  ],
+  "specRows": [
+    11
+  ],
+  "coreFunctions": [],
+  "input": {
+    "nextShield": [
+      1,
+      4,
+      5
+    ],
+    "enter": {
+      "wave": 1,
+      "shield": 4
+    },
+    "rejectWave10": {
+      "wave": 10,
+      "shield": 5
+    },
+    "rejectShield0": {
+      "wave": 1,
+      "shield": 0
+    }
+  },
+  "expectedOutput": {
+    "nextShieldOnWaveEnter": {
+      "1": 2,
+      "4": 5,
+      "5": 5
+    },
+    "applyWaveEnter": {
+      "wave": 2,
+      "shield": 5
+    },
+    "wave10Throws": true,
+    "wave10Session": {
+      "score": 0,
+      "wave": 10,
+      "shield": 5,
+      "shieldMax": 5,
+      "fireCooldownRemainingSec": 0,
+      "invulnerableRemainingSec": 0,
+      "timeFrozen": false
+    },
+    "wave10Unchanged": true,
+    "shield0Throws": true,
+    "shield0Session": {
+      "score": 0,
+      "wave": 1,
+      "shield": 0,
+      "shieldMax": 5,
+      "fireCooldownRemainingSec": 0,
+      "invulnerableRemainingSec": 0,
+      "timeFrozen": false
+    },
+    "shield0Unchanged": true
+  },
+  "logRequired": true,
+  "logPath": "evidence/logs/numbers-shield-on-wave-enter.jsonl",
+  "recordingRequired": false,
+  "recordingPath": null
+}

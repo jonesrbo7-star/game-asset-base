@@ -1,0 +1,92 @@
+{
+  "id": "wave-08",
+  "number": 8,
+  "title": "左右齐转",
+  "final": false,
+  "camera": "fixed",
+  "enemyType": "lava-comet",
+  "enemyRule": "specs/spec.md#2.7.5",
+  "documents": {
+    "data": "waves/wave-08.json",
+    "layoutAndPacing": "waves/wave-08.md",
+    "layoutSvg": "waves/wave-08.svg",
+    "layoutHeading": "布局图",
+    "pacingHeading": "节奏注释"
+  },
+  "challenge": {
+    "summary": "整侧三门齐射，空窗后换到另一侧，再齐射，再换回左侧齐射一次。",
+    "playerTask": "空窗时横移到即将齐射的一侧，齐射时不要留在没有入口的那一侧。",
+    "stationExposure": "每次齐射都是整侧三层对着空间站，另一侧在该拍没有新入口。",
+    "sidePattern": "both",
+    "activeGates": [
+      "gate-left-high",
+      "gate-left-mid",
+      "gate-left-low",
+      "gate-right-high",
+      "gate-right-mid",
+      "gate-right-low"
+    ],
+    "acceptanceScene": false
+  },
+  "pacing": {
+    "playback": "announce-once-then-cycle-until-quota",
+    "beats": [
+      {
+        "id": "w8-announce",
+        "kind": "announce",
+        "note": "宣告第 8 波。这一拍不生成。"
+      },
+      {
+        "id": "w8-left-a",
+        "kind": "spawn",
+        "cadence": "volley",
+        "emits": "one-per-gate-together",
+        "gates": [
+          "gate-left-high",
+          "gate-left-mid",
+          "gate-left-low"
+        ],
+        "note": "左侧高、中、低同时各进一架。"
+      },
+      {
+        "id": "w8-lull-a",
+        "kind": "lull",
+        "note": "换到右侧的空窗。这一拍不生成。"
+      },
+      {
+        "id": "w8-right",
+        "kind": "spawn",
+        "cadence": "volley",
+        "emits": "one-per-gate-together",
+        "gates": [
+          "gate-right-high",
+          "gate-right-mid",
+          "gate-right-low"
+        ],
+        "note": "右侧高、中、低同时各进一架。"
+      },
+      {
+        "id": "w8-lull-b",
+        "kind": "lull",
+        "note": "换回左侧的空窗。这一拍不生成。"
+      },
+      {
+        "id": "w8-left-b",
+        "kind": "spawn",
+        "cadence": "volley",
+        "emits": "one-per-gate-together",
+        "gates": [
+          "gate-left-high",
+          "gate-left-mid",
+          "gate-left-low"
+        ],
+        "note": "左侧再齐射一次。配额未尽时，整段循环再来一圈。"
+      },
+      {
+        "id": "w8-resolve",
+        "kind": "resolve",
+        "note": "配额完成且场上目标都已击毁或离开可碰撞状态后，进入下一波。"
+      }
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+{"timestampMs":1,"module":"numbers","caseId":"numbers-frozen-timers","event":"fire-commit","input":{},"output":{"fireCooldownRemainingSec":0.12},"formulaId":"primary-fire-interval-0.12"}
+{"timestampMs":2,"module":"numbers","caseId":"numbers-frozen-timers","event":"shield-hit","input":{"shield":5},"output":{"applied":true,"shield":4,"previousShield":5,"invulnerableRemainingSec":0.8,"defeat":false},"formulaId":"shield-minus-one"}
+{"timestampMs":3,"module":"numbers","caseId":"numbers-frozen-timers","event":"invulnerability-start","input":{"shield":5},"output":{"invulnerableRemainingSec":0.8},"formulaId":"invulnerable-0.8"}
+{"timestampMs":4,"module":"numbers","caseId":"numbers-frozen-timers","event":"timer-frozen","input":{"frozen":true},"output":{"timeFrozen":true},"formulaId":"timer-frozen"}
+{"timestampMs":5,"module":"numbers","caseId":"numbers-frozen-timers","event":"assert","input":{"dtSec":1},"output":{"fireCooldownRemainingSec":0.12,"invulnerableRemainingSec":0.8,"unchanged":true}}
