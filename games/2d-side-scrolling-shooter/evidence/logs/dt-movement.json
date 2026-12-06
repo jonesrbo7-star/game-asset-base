@@ -1,0 +1,58 @@
+{
+  "method": "10s session. Space held to keep the wave alive. At 4.00s, D is held until 2.00s of performance.now() elapses, once. FPS is the mean of frame rates over the 10s, and also the game per-second bucket mean.",
+  "normalMove": {
+    "dx": 564.6479999999992,
+    "holdMs": 2016,
+    "x0": 560,
+    "x1": 1124.6479999999992,
+    "avgFps": 60.00308645734691,
+    "frames": 600,
+    "phase": "playing",
+    "shield": 5,
+    "perf": {
+      "seconds": 10,
+      "avgFps": 60,
+      "below55": 0,
+      "below55Ratio": 0,
+      "maxConsecutiveBelow55": 0,
+      "longFrames": 0,
+      "heapFirst": 2566632,
+      "heapLast": 2543945,
+      "heapDeltaBytes": -22687,
+      "note": "Summary of the samples actually recorded in this page session. Not a 10-minute or 30-minute acceptance run unless the session length says so."
+    },
+    "startedHold": true,
+    "finishedHold": true
+  },
+  "slowMove": {
+    "dx": 564.5920000000003,
+    "holdMs": 2015.9000000001397,
+    "x0": 560,
+    "x1": 1124.5920000000003,
+    "avgFps": 39.544625468631445,
+    "frames": 346,
+    "perf": {
+      "seconds": 10,
+      "avgFps": 34.5,
+      "below55": 10,
+      "below55Ratio": 1,
+      "maxConsecutiveBelow55": 10,
+      "longFrames": 0,
+      "heapFirst": 2414163,
+      "heapLast": 2487199,
+      "heapDeltaBytes": 73036,
+      "note": "Summary of the samples actually recorded in this page session. Not a 10-minute or 30-minute acceptance run unless the session length says so."
+    },
+    "phase": "playing"
+  },
+  "stress": 12,
+  "dxDiff": 0.05599999999890315,
+  "dxRatio": 0.00009917683229003419,
+  "within10Percent": true,
+  "normalFpsIn5565": true,
+  "slowFrameFpsIn3040": true,
+  "slowBucketFpsIn3040": true,
+  "holdNormalOk": true,
+  "holdSlowOk": true,
+  "host": "Linux headless Google Chrome 157.0.8103.50. Not a Windows T-Chrome/T-Edge acceptance run."
+}

@@ -1,0 +1,96 @@
+[
+  {
+    "type": "sfx",
+    "name": "fire",
+    "eventT": 2134.7999999998137,
+    "played": true,
+    "delayMs": 0.6000000000931323,
+    "scheduledAt": 1.2509750566893425
+  },
+  {
+    "type": "sfx",
+    "name": "fire",
+    "eventT": 2268,
+    "played": true,
+    "delayMs": 0,
+    "scheduledAt": 1.390294784580499
+  },
+  {
+    "type": "sfx",
+    "name": "fire",
+    "eventT": 2401.399999999907,
+    "played": true,
+    "delayMs": 0.10000000009313226,
+    "scheduledAt": 1.5209070294784581
+  },
+  {
+    "type": "sfx",
+    "name": "fire",
+    "eventT": 2534.7999999998137,
+    "played": true,
+    "delayMs": 0,
+    "scheduledAt": 1.6515192743764173
+  },
+  {
+    "type": "sfx",
+    "name": "fire",
+    "eventT": 2668.0999999998603,
+    "played": true,
+    "delayMs": 0.10000000009313226,
+    "scheduledAt": 1.7908390022675738
+  },
+  {
+    "type": "sfx",
+    "name": "fire",
+    "eventT": 2801.2999999998137,
+    "played": true,
+    "delayMs": 0.10000000009313226,
+    "scheduledAt": 1.921451247165533
+  },
+  {
+    "type": "sfx",
+    "name": "fire",
+    "eventT": 2934.5,
+    "played": true,
+    "delayMs": 0.09999999986030161,
+    "scheduledAt": 2.052063492063492
+  },
+  {
+    "type": "sfx",
+    "name": "hit",
+    "eventT": 3051.6999999999534,
+    "played": true,
+    "delayMs": 0.5,
+    "scheduledAt": 2.1710657596371883
+  },
+  {
+    "type": "sfx",
+    "name": "fire",
+    "eventT": 3068.0999999998603,
+    "played": true,
+    "delayMs": 0.19999999995343387,
+    "scheduledAt": 2.1913832199546484
+  },
+  {
+    "type": "sfx",
+    "name": "destroy",
+    "eventT": 3801,
+    "played": false,
+    "reason": "muted"
+  },
+  {
+    "type": "sfx",
+    "name": "hit",
+    "eventT": 3801,
+    "played": false,
+    "reason": "muted"
+  },
+  {
+    "type": "sfx",
+    "name": "destroy",
+    "eventT": 4334.399999999907,
+    "played": true,
+    "delayMs": 1,
+    "scheduledAt": 2.440997732426304
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "type": "hit",
+    "frame": 179,
+    "ms": 3052.1999999999534,
+    "hpBefore": 2,
+    "hpAfter": 1,
+    "output": "hp-flash-number"
+  },
+  {
+    "type": "destroy",
+    "frame": 224,
+    "ms": 3801,
+    "hpBefore": 1,
+    "hpAfter": 0,
+    "output": "removed-score-flash"
+  },
+  {
+    "type": "hit",
+    "frame": 224,
+    "ms": 3801,
+    "hpBefore": 2,
+    "hpAfter": 1,
+    "output": "hp-flash-number"
+  },
+  {
+    "type": "destroy",
+    "frame": 256,
+    "ms": 4335.399999999907,
+    "hpBefore": 1,
+    "hpAfter": 0,
+    "output": "removed-score-flash"
+  }
+]

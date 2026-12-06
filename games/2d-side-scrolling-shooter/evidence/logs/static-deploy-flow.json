@@ -1,0 +1,9 @@
+{
+  "url": "http://127.0.0.1:8765/index.html?perf=1",
+  "server": "python3 -m http.server 8765",
+  "finalPhase": "victory",
+  "wave": 10,
+  "score": 26125,
+  "shield": 5,
+  "formulaErrors": []
+}

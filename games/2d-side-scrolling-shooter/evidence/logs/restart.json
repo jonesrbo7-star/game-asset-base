@@ -1,0 +1,48 @@
+{
+  "before": {
+    "phase": "victory",
+    "wave": 10,
+    "score": 26125,
+    "shield": 5
+  },
+  "after": {
+    "phase": "playing",
+    "score": 0,
+    "wave": 1,
+    "shield": 5,
+    "weapon": "main",
+    "invulnerable": 0,
+    "cool": 0,
+    "spawnTimer": 0.04999999999998241,
+    "toSpawn": 7,
+    "scroll": 27.00000000000158,
+    "waveNotice": 1.2999999999999825,
+    "ship": {
+      "x": 599.2410636277884,
+      "y": 253.40693637221318,
+      "a": 1.2882330939381306
+    },
+    "station": {
+      "x": 236,
+      "y": 484.6796116504854,
+      "w": 340,
+      "h": 274.6407766990291
+    },
+    "comets": [],
+    "bullets": [],
+    "muted": false,
+    "volume": 80,
+    "audioUnlocked": true,
+    "audioState": "running",
+    "frame": 9657,
+    "virtual": {
+      "W": 1280,
+      "H": 720
+    },
+    "inner": {
+      "w": 1280,
+      "h": 720
+    },
+    "fullscreen": false
+  }
+}

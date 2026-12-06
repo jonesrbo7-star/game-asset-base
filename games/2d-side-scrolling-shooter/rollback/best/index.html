@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07101c">
+<link rel="icon" href="data:,">
+<title>Comet Guard</title>
+<style>
+  :root { --accent: #b8eddf; --ink: #f4f7fb; --panel: #10192b; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #07101c; color: var(--ink); font-family: "Segoe UI", Arial, Helvetica, sans-serif; }
+  canvas { width: 100%; height: 100%; display: block; touch-action: none; }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  button:focus-visible, input:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  [hidden] { display: none !important; }
+  .hud { position: absolute; top: 0; left: 0; right: 0; z-index: 5; display: flex; align-items: center; gap: 14px; padding: 8px 14px 16px; background: linear-gradient(#07101cf2, #07101c00); pointer-events: none; }
+  .hud > * { pointer-events: auto; }
+  .brand { font-size: 12px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; }
+  .brand small { display: block; font-weight: 600; letter-spacing: 0.08em; opacity: 0.7; font-size: 10px; }
+  .stats { display: flex; gap: 16px; align-items: center; }
+  .stat { min-width: 64px; }
+  .stat .label { display: block; font-size: 10px; letter-spacing: 0.16em; opacity: 0.7; }
+  .stat b { font-size: 22px; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .shield-row { display: inline-flex; align-items: center; gap: 6px; }
+  .pips { display: inline-flex; gap: 3px; align-items: center; }
+  .pips i { width: 11px; height: 16px; border-radius: 2px; background: #5a3340; display: block; }
+  .pips i.on { background: #7ee6df; }
+  .spacer { flex: 1; }
+  .controls { display: flex; align-items: center; gap: 8px; }
+  .controls button, #weapon { border: 1px solid #fff3; background: #132033; border-radius: 6px; padding: 6px 10px; font-size: 13px; white-space: nowrap; }
+  .vol { display: flex; align-items: center; gap: 6px; font-size: 12px; letter-spacing: 0.04em; }
+  .vol input { width: 92px; }
+  .overlay { position: absolute; inset: 0; z-index: 4; }
+  .overlay.solid { background: #07101c; }
+  .overlay:not(.solid) { background: rgba(4, 8, 16, 0.45); }
+  .keyart { position: absolute; inset: 0; background: url("./assets/nebula.png") center/cover no-repeat; }
+  .overlay:not(.solid) .keyart { display: none; }
+  .veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,16,28,0.15), rgba(7,16,28,0.78)); }
+  .overlay:not(.solid) .veil { background: transparent; }
+  .panel { position: absolute; left: 36px; bottom: 28px; width: min(560px, 46vw); }
+  .overlay[data-mode="victory"] .panel, .overlay[data-mode="defeat"] .panel, .overlay[data-mode="paused"] .panel {
+    left: 50%; top: 50%; bottom: auto; transform: translate(-50%, -50%); text-align: center;
+    width: min(560px, 86vw); background: rgba(8, 14, 26, 0.9); border: 1px solid #ffffff2e; border-radius: 14px; padding: 26px 28px 22px;
+  }
+  .eyebrow { color: var(--accent); letter-spacing: 0.18em; text-transform: uppercase; font-size: 12px; font-weight: 700; margin: 0 0 8px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; font-size: 44px; margin: 0 0 8px; letter-spacing: -0.03em; }
+  .description { margin: 0 0 12px; color: #d5deea; font-size: 15px; line-height: 1.45; }
+  #result { margin: 0 0 14px; font-size: 28px; font-weight: 750; font-variant-numeric: tabular-nums; }
+  .actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .overlay[data-mode="victory"] .actions, .overlay[data-mode="defeat"] .actions, .overlay[data-mode="paused"] .actions { justify-content: center; }
+  .primary, .secondary { border: 0; border-radius: 8px; padding: 12px 18px; font-weight: 750; letter-spacing: 0.04em; }
+  .primary { background: var(--accent); color: #10202a; }
+  .secondary { background: #1c2940; color: var(--ink); border: 1px solid #fff3; }
+  .hints { margin: 12px 0 0; font-size: 13px; line-height: 1.45; color: #d5deea; }
+  .overlay[data-mode="victory"] .hints,
+  .overlay[data-mode="defeat"] .hints,
+  .overlay[data-mode="paused"] .hints { display: none; }
+  .foot { position: absolute; right: 28px; bottom: 18px; text-align: right; font-size: 11px; letter-spacing: 0.08em; color: #ffffffa8; }
+  #perf { position: absolute; left: 12px; bottom: 12px; z-index: 6; background: #061018ee; border: 1px solid #fff3; border-radius: 8px; padding: 8px 10px; font-size: 12px; width: min(360px, 40vw); }
+  #perf button { margin-top: 6px; }
+  @media (max-width: 1100px) {
+    .brand small { display: none; }
+    .stat b { font-size: 18px; }
+    h1 { font-size: 34px; }
+  }
+</style>
+</head>
+<body data-state="loading">
+<canvas id="view" aria-label="Comet Guard side-scrolling field"></canvas>
+<header class="hud">
+  <div class="brand">Comet Guard<small>Side trench</small></div>
+  <div class="stats">
+    <div class="stat"><span class="label">SCORE</span><b id="score">0</b></div>
+    <div class="stat"><span class="label">WAVE</span><b id="wave">1</b></div>
+    <div class="stat"><span class="label">SHIELD</span><span class="shield-row"><b id="shield">5</b><span class="pips" id="pips"></span></span></div>
+  </div>
+  <div class="spacer"></div>
+  <div class="controls">
+    <button id="weapon" type="button">Main cannon</button>
+    <label class="vol"><span id="volume-label">Vol 80</span><input id="volume" type="range" min="0" max="100" value="80" aria-label="Volume"></label>
+    <button id="sound" type="button" aria-pressed="false">Enable sound</button>
+    <button id="pause" type="button">Pause</button>
+    <button id="full" type="button">Full</button>
+  </div>
+</header>
+<section class="overlay solid" id="overlay" data-mode="title" aria-label="Comet Guard menu">
+  <div class="keyart"></div>
+  <div class="veil"></div>
+  <div class="panel">
+    <p class="eyebrow" id="eyebrow">Side-scrolling trench</p>
+    <h1 id="headline">Comet Guard</h1>
+    <p class="description" id="description">Loading art…</p>
+    <p id="result" hidden></p>
+    <div class="actions">
+      <button class="primary" id="start" type="button" disabled>Loading art…</button>
+      <button class="secondary" id="restart" type="button" hidden>Restart</button>
+    </div>
+    <p class="hints">Move: WASD or arrow keys. Aim: mouse. Fire: hold left mouse button. Auto-aim fire: hold Space.<br>
+      Pause: P, Esc, or Pause. Resume: P, Esc, or Resume. Restart: R or Restart.<br>
+      Weapon: Q toggles, 1 main cannon, 2 spread, or the weapon button. Volume: slider. Mute: the sound button. Full screen: F or Full.</p>
+  </div>
+  <div class="foot">Derived from OpenGame Comet Guard<br>templates/games/comet-guard</div>
+</section>
+<aside id="perf" hidden>
+  <div id="perf-readout">Performance log is recording.</div>
+  <button id="perf-download" type="button">Download perf log</button>
+</aside>
+<script src="./game.js"></script>
+</body>
+</html>
