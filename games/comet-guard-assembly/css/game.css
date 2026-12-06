@@ -146,12 +146,6 @@ input[type="range"] { width: 120px; accent-color: #e08a45; }
 
 #fault[hidden] { display: none; }
 
-.note {
-  margin-left: auto;
-  font-size: 13px;
-  color: rgba(246, 239, 228, 0.72);
-}
-
 #evidence {
   flex-basis: 100%;
   display: flex;

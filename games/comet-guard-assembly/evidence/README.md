@@ -46,3 +46,5 @@ Official evidence still requires all of the following, which this logger does no
 - For T-Edge memory, readings at 0, 15, and 30 minutes. Those can be screenshots of the browser or system memory panel, or `performance.memory` at those three times if that API exists. The 15-minute reading is only a comparison. The 0-minute and 30-minute readings are the ones the spec uses for the pass line.
 
 Rows stay not accepted until those official records exist. Row 30 in particular is not passed. The Node autopilot defeat and the two screenshots above remain what they were.
+
+The effective spec on this integration branch is now `2e3d1489a7fd5253ea8fcf83b73cb3e2babcba60` (`specs/spec.md` from that commit, unmodified). No spec-table row is marked passed, and this note does not say the branch is ready for review.
