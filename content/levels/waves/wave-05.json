@@ -1,0 +1,73 @@
+{
+  "id": "wave-05",
+  "number": 5,
+  "title": "三路齐射",
+  "final": false,
+  "camera": "fixed",
+  "enemyType": "lava-comet",
+  "enemyRule": "specs/spec.md#2.7.5",
+  "documents": {
+    "data": "waves/wave-05.json",
+    "layoutAndPacing": "waves/wave-05.md",
+    "layoutSvg": "waves/wave-05.svg",
+    "layoutHeading": "布局图",
+    "pacingHeading": "节奏注释"
+  },
+  "challenge": {
+    "summary": "左高、右中、左低同一拍打开，是高强度战斗的取景波。",
+    "playerTask": "留在空间站前方处理已经靠近的目标，不要追着单一走廊离开。",
+    "stationExposure": "左上、左下和右中三条走廊同时指向空间站。",
+    "sidePattern": "both",
+    "activeGates": [
+      "gate-left-high",
+      "gate-right-mid",
+      "gate-left-low"
+    ],
+    "acceptanceScene": true,
+    "acceptanceNote": "本波是高强度战斗的取景布局：第 5 波，左高、右中、左低三条走廊在同一拍打开，使画面能够同时存在多名可攻击目标。人数由生成系统落实，本包不写人数。"
+  },
+  "pacing": {
+    "playback": "announce-once-then-cycle-until-quota",
+    "beats": [
+      {
+        "id": "w5-announce",
+        "kind": "announce",
+        "note": "宣告第 5 波。这一拍不生成。"
+      },
+      {
+        "id": "w5-volley-a",
+        "kind": "spawn",
+        "cadence": "volley",
+        "emits": "one-per-gate-together",
+        "gates": [
+          "gate-left-high",
+          "gate-right-mid",
+          "gate-left-low"
+        ],
+        "note": "同一拍打开左高、右中、左低。三扇门同时各进一架。"
+      },
+      {
+        "id": "w5-lull",
+        "kind": "lull",
+        "note": "短空窗，只隔开两组齐射，不改回单发。"
+      },
+      {
+        "id": "w5-volley-b",
+        "kind": "spawn",
+        "cadence": "volley",
+        "emits": "one-per-gate-together",
+        "gates": [
+          "gate-left-high",
+          "gate-right-mid",
+          "gate-left-low"
+        ],
+        "note": "再齐射同一组三道门。配额未尽时，整段循环再来一圈。"
+      },
+      {
+        "id": "w5-resolve",
+        "kind": "resolve",
+        "note": "配额完成且场上目标都已击毁或离开可碰撞状态后，进入下一波。"
+      }
+    ]
+  }
+}

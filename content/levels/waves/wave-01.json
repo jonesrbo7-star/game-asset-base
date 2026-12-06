@@ -1,0 +1,51 @@
+{
+  "id": "wave-01",
+  "number": 1,
+  "title": "左中试探",
+  "final": false,
+  "camera": "fixed",
+  "enemyType": "lava-comet",
+  "enemyRule": "specs/spec.md#2.7.5",
+  "documents": {
+    "data": "waves/wave-01.json",
+    "layoutAndPacing": "waves/wave-01.md",
+    "layoutSvg": "waves/wave-01.svg",
+    "layoutHeading": "布局图",
+    "pacingHeading": "节奏注释"
+  },
+  "challenge": {
+    "summary": "只从左侧中层进入，用来认识水平地面、空间站和单侧拦截。",
+    "playerTask": "守在空间站左前方，沿水平方向微调，拦住左中门进来的熔岩彗星。",
+    "stationExposure": "这一波只有空间站左侧中层对着入口，右侧和上下走廊没有新目标。",
+    "sidePattern": "left-only",
+    "activeGates": [
+      "gate-left-mid"
+    ],
+    "acceptanceScene": false
+  },
+  "pacing": {
+    "playback": "announce-once-then-cycle-until-quota",
+    "beats": [
+      {
+        "id": "w1-announce",
+        "kind": "announce",
+        "note": "宣告第 1 波。这一拍不生成。"
+      },
+      {
+        "id": "w1-spawn",
+        "kind": "spawn",
+        "cadence": "sparse",
+        "emits": "one",
+        "gates": [
+          "gate-left-mid"
+        ],
+        "note": "只开左中门。一架进入后留出空窗，再放下一架。循环这一拍，直到配额用尽。"
+      },
+      {
+        "id": "w1-resolve",
+        "kind": "resolve",
+        "note": "应生成的目标都已生成，且都已击毁或离开可碰撞状态，才进入下一波。"
+      }
+    ]
+  }
+}

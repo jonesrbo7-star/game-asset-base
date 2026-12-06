@@ -1,0 +1,83 @@
+{
+  "id": "wave-07",
+  "number": 7,
+  "title": "高空后压",
+  "final": false,
+  "camera": "fixed",
+  "enemyType": "lava-comet",
+  "enemyRule": "specs/spec.md#2.7.5",
+  "documents": {
+    "data": "waves/wave-07.json",
+    "layoutAndPacing": "waves/wave-07.md",
+    "layoutSvg": "waves/wave-07.svg",
+    "layoutHeading": "布局图",
+    "pacingHeading": "节奏注释"
+  },
+  "challenge": {
+    "summary": "高空走廊先单侧疏落，换边后再单侧，最后才两侧同时。",
+    "playerTask": "前两段利用空窗换边，最后一段回到空间站上方，同时看左右高门。",
+    "stationExposure": "前段只有一侧高空；最后一拍左右高空同时指向空间站顶部。",
+    "sidePattern": "both",
+    "activeGates": [
+      "gate-left-high",
+      "gate-right-high"
+    ],
+    "acceptanceScene": false
+  },
+  "pacing": {
+    "playback": "announce-once-then-cycle-until-quota",
+    "beats": [
+      {
+        "id": "w7-announce",
+        "kind": "announce",
+        "note": "宣告第 7 波。这一拍不生成。"
+      },
+      {
+        "id": "w7-left",
+        "kind": "spawn",
+        "cadence": "sparse",
+        "emits": "one",
+        "gates": [
+          "gate-left-high"
+        ],
+        "note": "圈首从左高放入一架。"
+      },
+      {
+        "id": "w7-lull-a",
+        "kind": "lull",
+        "note": "第一次换边空窗。这一拍不生成。"
+      },
+      {
+        "id": "w7-right",
+        "kind": "spawn",
+        "cadence": "sparse",
+        "emits": "one",
+        "gates": [
+          "gate-right-high"
+        ],
+        "note": "右高放入一架。"
+      },
+      {
+        "id": "w7-lull-b",
+        "kind": "lull",
+        "note": "回到空间站上方的空窗。这一拍不生成。"
+      },
+      {
+        "id": "w7-pair",
+        "kind": "spawn",
+        "cadence": "paired",
+        "emits": "one-per-gate-together",
+        "gates": [
+          "gate-left-high",
+          "gate-right-high"
+        ],
+        "note": "圈尾左右高门同时各进一架。配额未尽就从左高再开始一圈。"
+      },
+      {
+        "id": "w7-resolve",
+        "kind": "resolve",
+        "note": "配额完成且场上目标都已击毁或离开可碰撞状态后，进入下一波。"
+      }
+    ]
+  }
+}
