@@ -17,7 +17,13 @@ export function createInput(canvas) {
     edges.push({ name, t: performance.now() });
   }
 
+  function typing(event) {
+    const tag = event.target && event.target.tagName;
+    return tag === 'INPUT' || tag === 'TEXTAREA';
+  }
+
   function onKeyDown(event) {
+    if (typing(event)) return;
     const code = event.code.toLowerCase();
     if (code === 'space' || MOVE_KEYS.has(code) || code === 'keyp' || code === 'escape' || code === 'keyr' || code === 'keyq' || code === 'enter') {
       event.preventDefault();

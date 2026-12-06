@@ -54,6 +54,15 @@
       </label>
       <p id="fault" hidden></p>
       <p class="note">总装只调用官方模块，不另写数值、碰撞、AI 或关卡规则。</p>
+      <div id="evidence">
+        <button id="btn-evidence-toggle" type="button">开始记录</button>
+        <button id="btn-evidence-fps" type="button">下载帧率日志</button>
+        <button id="btn-evidence-mem" type="button">下载内存日志</button>
+        <label class="slider">自填版本
+          <input id="evidence-version" type="text" autocomplete="off" spellcheck="false" placeholder="不自动标成 T-Chrome / T-Edge">
+        </label>
+        <p id="evidence-status"></p>
+      </div>
     </footer>
   </div>
   <script type="module" src="./js/main.js"></script>

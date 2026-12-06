@@ -75,4 +75,4 @@ node games/comet-guard-assembly/harness/autopilot.mjs
 
 `smoke.mjs` checks the module wiring (split timesteps, pause freeze, one destroy worth 25 points, three secondary shots, restart). `autopilot.mjs` plays unattended and prints the outcome. Neither file is acceptance evidence.
 
-On the tree this was written against, `autopilot.mjs` reached wave 8 with score 14500 and then shield 0 (`defeat`). That run was not tuned by changing module formulas.
+On the tree this was written against, `autopilot.mjs` reached wave 8 with score 14500 and then shield 0 (`defeat`). That run was not tuned by changing module formulas. Later user-submitted run screenshots, including a wave-10 victory screen, are in `evidence/` and are not a spec-table pass.
