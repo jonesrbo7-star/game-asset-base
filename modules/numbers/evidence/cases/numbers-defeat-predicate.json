@@ -1,0 +1,25 @@
+{
+  "caseId": "numbers-defeat-predicate",
+  "title": "护盾为 0 才是失败",
+  "specSections": [
+    "2.7.3"
+  ],
+  "specRows": [
+    11
+  ],
+  "coreFunctions": [
+    "C15"
+  ],
+  "input": {
+    "shield0": 0,
+    "shield1": 1
+  },
+  "expectedOutput": {
+    "shield0": true,
+    "shield1": false
+  },
+  "logRequired": true,
+  "logPath": "evidence/logs/numbers-defeat-predicate.jsonl",
+  "recordingRequired": false,
+  "recordingPath": null
+}

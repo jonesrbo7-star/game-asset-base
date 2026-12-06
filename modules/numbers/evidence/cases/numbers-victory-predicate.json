@@ -1,0 +1,56 @@
+{
+  "caseId": "numbers-victory-predicate",
+  "title": "仅第 10 波全部击毁且护盾至少为 1 时胜利",
+  "specSections": [
+    "2.7.3"
+  ],
+  "specRows": [
+    11
+  ],
+  "coreFunctions": [
+    "C14"
+  ],
+  "input": {
+    "fullShield1": {
+      "wave": 10,
+      "shield": 1,
+      "spawnedThisWave": 25,
+      "destroyed": 25
+    },
+    "fullShield5": {
+      "wave": 10,
+      "shield": 5,
+      "spawnedThisWave": 25,
+      "destroyed": 25
+    },
+    "missingOne": {
+      "wave": 10,
+      "shield": 5,
+      "spawnedThisWave": 25,
+      "destroyed": 24
+    },
+    "noShield": {
+      "wave": 10,
+      "shield": 0,
+      "spawnedThisWave": 25,
+      "destroyed": 25
+    },
+    "otherWave": {
+      "wave": 9,
+      "shield": 5,
+      "spawnedThisWave": 23,
+      "destroyed": 23
+    }
+  },
+  "expectedOutput": {
+    "allDestroyedShield1": true,
+    "allDestroyedShield5": true,
+    "oneNotDestroyed": false,
+    "shield0": false,
+    "waveNot10": false
+  },
+  "logRequired": true,
+  "logPath": "evidence/logs/numbers-victory-predicate.jsonl",
+  "recordingRequired": false,
+  "recordingPath": null
+}

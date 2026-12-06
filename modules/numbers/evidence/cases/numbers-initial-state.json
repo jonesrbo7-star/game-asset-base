@@ -1,0 +1,26 @@
+{
+  "caseId": "numbers-initial-state",
+  "title": "开始会话的分数、波次与护盾",
+  "specSections": [
+    "2.7.1"
+  ],
+  "specRows": [
+    11
+  ],
+  "coreFunctions": [
+    "C16"
+  ],
+  "input": {},
+  "expectedOutput": {
+    "score": 0,
+    "wave": 1,
+    "shield": 5,
+    "fireCooldownRemainingSec": 0,
+    "invulnerableRemainingSec": 0,
+    "timeFrozen": false
+  },
+  "logRequired": true,
+  "logPath": "evidence/logs/numbers-initial-state.jsonl",
+  "recordingRequired": false,
+  "recordingPath": null
+}
