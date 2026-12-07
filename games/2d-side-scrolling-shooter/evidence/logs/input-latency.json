@@ -1,0 +1,22 @@
+[
+  {
+    "kind": "move",
+    "key": "d",
+    "inputT": 2114.7999999998137,
+    "responseT": 2118.0999999998603,
+    "delayMs": 3.300000000046566,
+    "frameDelta": 1,
+    "moved": true,
+    "fired": false
+  },
+  {
+    "kind": "fire",
+    "key": "mouse",
+    "inputT": 2125.1999999999534,
+    "responseT": 2135.5,
+    "delayMs": 10.300000000046566,
+    "frameDelta": 1,
+    "moved": true,
+    "fired": true
+  }
+]

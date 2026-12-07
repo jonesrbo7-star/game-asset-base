@@ -1,0 +1,20 @@
+start {"phase":"title","audioState":"none","unlocked":false,"played":0,"headline":"Comet Guard","sound":"Enable sound"}
+pause/resume frozen=true
+audio controls {"muted":{"muted":true,"volume":30,"label":"Vol 30","sound":"Unmute"},"unmuted":{"muted":false,"volume":30,"sound":"Mute"}}
+blur frozen=true resumed=true score=50
+user pause survives focus=true
+video /agent/repos/game-asset-base/games/2d-side-scrolling-shooter/evidence/video/page@28772d509b04b951b17693da5d4874ce.webm
+r1-1920x1080 inner=1920x1080 bullets=2
+r2-1366x768 inner=1366x768 bullets=2
+r3-1280x720 inner=1280x720 bullets=2
+r4-2560x1440 inner=2560x1440 bullets=2
+fullscreen {"fullscreen":true,"inner":{"w":1920,"h":1080}}
+move normal fps=60.00 dx=0.00 hold=-16.9
+move stress 16 fps=34.25
+dt ratio 0.0000
+wave 5 screenshot comets=3 onScreen=3 score=2750 shield=5
+long run phase=victory wave=10 score=26125 shield=5
+restart phase=playing wave=1 score=0 shield=5 weapon=main
+formula errors []
+spawns {"1":7,"2":9,"3":11,"4":13,"5":15,"6":17,"7":19,"8":21,"9":23,"10":25}
+offline defeat {"phase":"defeat","result":"波次 1 · 分数 0","headline":"DEFEAT","wave":1,"score":0,"shield":0} restart wave=1 score=0 shield=5

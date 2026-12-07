@@ -1,0 +1,165 @@
+{
+  "samples": [
+    {
+      "t": "2026-12-06T08:43:09.245Z",
+      "perfMs": 5006.3,
+      "usedJSHeapSize": 2848409
+    },
+    {
+      "t": "2026-12-06T08:43:14.261Z",
+      "perfMs": 10022.8,
+      "usedJSHeapSize": 3237725
+    },
+    {
+      "t": "2026-12-06T08:43:19.278Z",
+      "perfMs": 15039.3,
+      "usedJSHeapSize": 2667529
+    },
+    {
+      "t": "2026-12-06T08:43:24.294Z",
+      "perfMs": 20055.7,
+      "usedJSHeapSize": 2762925
+    },
+    {
+      "t": "2026-12-06T08:43:29.311Z",
+      "perfMs": 25072.2,
+      "usedJSHeapSize": 3447406
+    },
+    {
+      "t": "2026-12-06T08:43:34.327Z",
+      "perfMs": 30088.6,
+      "usedJSHeapSize": 2891258
+    },
+    {
+      "t": "2026-12-06T08:43:39.344Z",
+      "perfMs": 35105.1,
+      "usedJSHeapSize": 3063262
+    },
+    {
+      "t": "2026-12-06T08:43:44.360Z",
+      "perfMs": 40121.5,
+      "usedJSHeapSize": 3248426
+    },
+    {
+      "t": "2026-12-06T08:43:49.377Z",
+      "perfMs": 45138,
+      "usedJSHeapSize": 3514374
+    },
+    {
+      "t": "2026-12-06T08:43:54.393Z",
+      "perfMs": 50154.5,
+      "usedJSHeapSize": 2811463
+    },
+    {
+      "t": "2026-12-06T08:43:59.409Z",
+      "perfMs": 55171,
+      "usedJSHeapSize": 3044118
+    },
+    {
+      "t": "2026-12-06T08:44:04.426Z",
+      "perfMs": 60187.5,
+      "usedJSHeapSize": 2889718
+    },
+    {
+      "t": "2026-12-06T08:44:09.442Z",
+      "perfMs": 65203.9,
+      "usedJSHeapSize": 3153658
+    },
+    {
+      "t": "2026-12-06T08:44:14.459Z",
+      "perfMs": 70220.3,
+      "usedJSHeapSize": 3321058
+    },
+    {
+      "t": "2026-12-06T08:44:19.475Z",
+      "perfMs": 75236.9,
+      "usedJSHeapSize": 3583954
+    },
+    {
+      "t": "2026-12-06T08:44:24.492Z",
+      "perfMs": 80253.3,
+      "usedJSHeapSize": 3089858
+    },
+    {
+      "t": "2026-12-06T08:44:29.508Z",
+      "perfMs": 85269.7,
+      "usedJSHeapSize": 3349494
+    },
+    {
+      "t": "2026-12-06T08:44:34.525Z",
+      "perfMs": 90286.3,
+      "usedJSHeapSize": 2986678
+    },
+    {
+      "t": "2026-12-06T08:44:39.541Z",
+      "perfMs": 95302.7,
+      "usedJSHeapSize": 3217954
+    },
+    {
+      "t": "2026-12-06T08:44:44.558Z",
+      "perfMs": 100319.2,
+      "usedJSHeapSize": 3366358
+    },
+    {
+      "t": "2026-12-06T08:44:49.574Z",
+      "perfMs": 105335.7,
+      "usedJSHeapSize": 3021374
+    },
+    {
+      "t": "2026-12-06T08:44:54.591Z",
+      "perfMs": 110352.2,
+      "usedJSHeapSize": 3234202
+    },
+    {
+      "t": "2026-12-06T08:44:59.607Z",
+      "perfMs": 115368.6,
+      "usedJSHeapSize": 3150106
+    },
+    {
+      "t": "2026-12-06T08:45:04.623Z",
+      "perfMs": 120385.1,
+      "usedJSHeapSize": 3176274
+    },
+    {
+      "t": "2026-12-06T08:45:09.640Z",
+      "perfMs": 125401.5,
+      "usedJSHeapSize": 3384214
+    },
+    {
+      "t": "2026-12-06T08:45:14.656Z",
+      "perfMs": 130418,
+      "usedJSHeapSize": 3590230
+    },
+    {
+      "t": "2026-12-06T08:45:19.673Z",
+      "perfMs": 135434.5,
+      "usedJSHeapSize": 3767350
+    },
+    {
+      "t": "2026-12-06T08:45:24.689Z",
+      "perfMs": 140450.9,
+      "usedJSHeapSize": 3860434
+    },
+    {
+      "t": "2026-12-06T08:45:29.706Z",
+      "perfMs": 145467.4,
+      "usedJSHeapSize": 3320078
+    },
+    {
+      "t": "2026-12-06T08:45:34.722Z",
+      "perfMs": 150483.9,
+      "usedJSHeapSize": 3260698
+    },
+    {
+      "t": "2026-12-06T08:45:39.739Z",
+      "perfMs": 155500.3,
+      "usedJSHeapSize": 3442898
+    },
+    {
+      "t": "2026-12-06T08:45:44.755Z",
+      "perfMs": 160516.8,
+      "usedJSHeapSize": 3600253
+    }
+  ],
+  "label": "performance.memory samples from this session only. Not a 30-minute acceptance run."
+}

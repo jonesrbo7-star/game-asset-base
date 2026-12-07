@@ -1,0 +1,141 @@
+[
+  {
+    "name": "r1-1920x1080",
+    "requested": {
+      "w": 1920,
+      "h": 1080
+    },
+    "info": {
+      "inner": {
+        "w": 1920,
+        "h": 1080
+      },
+      "virtual": {
+        "W": 1280,
+        "H": 720
+      },
+      "fullscreen": false,
+      "bullets": 2,
+      "ship": {
+        "x": 620.676,
+        "y": 260,
+        "a": 0.2765498302948889
+      },
+      "station": {
+        "x": 236,
+        "y": 484.6796116504854,
+        "w": 340,
+        "h": 274.6407766990291
+      },
+      "shipInside": true,
+      "stationInside": true
+    }
+  },
+  {
+    "name": "r2-1366x768",
+    "requested": {
+      "w": 1366,
+      "h": 768
+    },
+    "info": {
+      "inner": {
+        "w": 1366,
+        "h": 768
+      },
+      "virtual": {
+        "W": 1280.625,
+        "H": 720
+      },
+      "fullscreen": false,
+      "bullets": 2,
+      "ship": {
+        "x": 616.0000000000002,
+        "y": 260,
+        "a": 0.27336415778907835
+      },
+      "station": {
+        "x": 236,
+        "y": 484.6796116504854,
+        "w": 340,
+        "h": 274.6407766990291
+      },
+      "shipInside": true,
+      "stationInside": true
+    }
+  },
+  {
+    "name": "r3-1280x720",
+    "requested": {
+      "w": 1280,
+      "h": 720
+    },
+    "info": {
+      "inner": {
+        "w": 1280,
+        "h": 720
+      },
+      "virtual": {
+        "W": 1280,
+        "H": 720
+      },
+      "fullscreen": false,
+      "bullets": 2,
+      "ship": {
+        "x": 615.9720000000003,
+        "y": 260,
+        "a": 0.2739543327199033
+      },
+      "station": {
+        "x": 236,
+        "y": 484.6796116504854,
+        "w": 340,
+        "h": 274.6407766990291
+      },
+      "shipInside": true,
+      "stationInside": true
+    }
+  },
+  {
+    "name": "r4-2560x1440",
+    "requested": {
+      "w": 2560,
+      "h": 1440
+    },
+    "info": {
+      "inner": {
+        "w": 2560,
+        "h": 1440
+      },
+      "virtual": {
+        "W": 1280,
+        "H": 720
+      },
+      "fullscreen": false,
+      "bullets": 2,
+      "ship": {
+        "x": 630.0000000000003,
+        "y": 260,
+        "a": 0.28530836178720964
+      },
+      "station": {
+        "x": 236,
+        "y": 484.6796116504854,
+        "w": 340,
+        "h": 274.6407766990291
+      },
+      "shipInside": true,
+      "stationInside": true
+    }
+  },
+  {
+    "name": "r1-fullscreen",
+    "fullscreenError": null,
+    "fs": {
+      "fullscreen": true,
+      "inner": {
+        "w": 1920,
+        "h": 1080
+      }
+    }
+  }
+]

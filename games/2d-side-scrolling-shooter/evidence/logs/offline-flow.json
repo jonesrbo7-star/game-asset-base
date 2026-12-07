@@ -1,0 +1,18 @@
+{
+  "lost": {
+    "phase": "defeat",
+    "result": "波次 1 · 分数 0",
+    "headline": "DEFEAT",
+    "wave": 1,
+    "score": 0,
+    "shield": 0
+  },
+  "restart": {
+    "phase": "playing",
+    "wave": 1,
+    "score": 0,
+    "shield": 5,
+    "weapon": "main"
+  },
+  "offlineExternal": []
+}

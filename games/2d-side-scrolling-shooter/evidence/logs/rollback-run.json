@@ -1,0 +1,49 @@
+{
+  "restoredFrom": "games/2d-side-scrolling-shooter/rollback/best",
+  "servedFrom": "/tmp/cg-rollback",
+  "url": "http://127.0.0.1:8770/index.html",
+  "observed": {
+    "phase": "title",
+    "headline": "Comet Guard",
+    "shield": 5,
+    "wave": 1,
+    "score": 0,
+    "counts": [
+      7,
+      9,
+      11,
+      13,
+      15,
+      17,
+      19,
+      21,
+      23,
+      25
+    ],
+    "hps": [
+      2,
+      2,
+      3,
+      3,
+      3,
+      4,
+      4,
+      4,
+      5,
+      5
+    ],
+    "scoreFn": [
+      25,
+      50,
+      125,
+      250
+    ],
+    "shieldStart": 5,
+    "shieldMax": 5,
+    "invuln": 0.8,
+    "fireInterval": 0.12,
+    "winWave": 10,
+    "shieldOnWave": 5
+  },
+  "note": "Launch of the restored snapshot on this Linux host. Not a Windows acceptance run."
+}
